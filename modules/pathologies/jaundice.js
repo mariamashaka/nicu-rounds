@@ -190,7 +190,7 @@ const JaundiceModule = {
                     </div>
                 </div>
 
-                <div id="coombsSection" style="display: none; margin-bottom: 1rem; padding: 0.75rem; background-color: #fff3cd; border-left: 3px solid #ffc107; border-radius: var(--radius-sm);">
+                <div id="coombsSection" style="display: none; margin-bottom: 1rem; padding: 0.75rem; background-color: var(--color-accent-soft); border-left: 3px solid var(--color-accent); border-radius: var(--radius-sm);">
                     <!-- Coombs test will be added here dynamically -->
                 </div>
 
@@ -356,7 +356,7 @@ const JaundiceModule = {
                 <div style="margin-top: 0.5rem;">
                     <label style="display: block;">
                         <input type="checkbox" id="inv_coombs" checked> 
-                        <strong>Direct Coombs Test (DAT)</strong> - <strong style="color: #d9534f;">STRONGLY RECOMMENDED</strong>
+                        <strong>Direct Coombs Test (DAT)</strong> - <strong style="color: var(--color-danger);">STRONGLY RECOMMENDED</strong>
                     </label>
                     <div style="margin-left: 1.5rem; margin-top: 0.25rem; font-size: 0.9rem;">
                         <strong>Why:</strong> ${isRhNegative ? 'Mother Rh-negative' : 'Mother unavailable'} → High risk of ${isRhNegative ? 'Rh' : 'blood group'} incompatibility<br>
@@ -405,7 +405,7 @@ const JaundiceModule = {
 
         if (checks.rash || checks.microcephaly) {
             html += `
-                <div style="margin-bottom: 0.5rem; padding: 0.5rem; background-color: #f0f8ff; border-radius: var(--radius-sm);">
+                <div style="margin-bottom: 0.5rem; padding: 0.5rem; background-color: var(--color-primary-light); border-radius: var(--radius-sm);">
                     <label style="display: block;">
                         <input type="checkbox" id="inv_torches" checked> 
                         <strong>TORCHES screening</strong> - <em>Why: ${checks.rash ? 'Rash present' : ''} ${checks.rash && checks.microcephaly ? '+' : ''} ${checks.microcephaly ? 'Microcephaly present' : ''} → suspect congenital infection</em>
@@ -416,7 +416,7 @@ const JaundiceModule = {
 
         if (checks.sepsis) {
             html += `
-                <div style="margin-bottom: 0.5rem; padding: 0.5rem; background-color: #f0f8ff; border-radius: var(--radius-sm);">
+                <div style="margin-bottom: 0.5rem; padding: 0.5rem; background-color: var(--color-primary-light); border-radius: var(--radius-sm);">
                     <label style="display: block; margin-bottom: 0.25rem;">
                         <input type="checkbox" id="inv_crp" checked> 
                         <strong>CRP (C-Reactive Protein)</strong> - <em>Why: Signs of sepsis present</em>
@@ -431,7 +431,7 @@ const JaundiceModule = {
 
         if (checks.prolonged) {
             html += `
-                <div style="margin-bottom: 0.5rem; padding: 0.5rem; background-color: #f0f8ff; border-radius: var(--radius-sm);">
+                <div style="margin-bottom: 0.5rem; padding: 0.5rem; background-color: var(--color-primary-light); border-radius: var(--radius-sm);">
                     <label style="display: block; margin-bottom: 0.25rem;">
                         <input type="checkbox" id="inv_tsh" checked> 
                         <strong>TSH (Thyroid Stimulating Hormone)</strong> - <em>Why: Prolonged jaundice >14 days</em>
