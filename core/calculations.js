@@ -231,88 +231,62 @@ const Calculations = {
         }
     },
 
-    // Weight for Gestational Age (SGA, AGA, LGA) using Fenton 2025 data
-    getWeightForGA(weightKg, gaWeeks, sex) {
-        if (!gaWeeks || !sex) {
-            return null;
-        }
-
-        // Round GA to nearest even week for lookup
-        const roundedGA = Math.round(gaWeeks / 2) * 2;
-        
-        // Get Fenton data for this GA and sex
-        const fentonData = this.getFentonPercentile(roundedGA, sex);
-        
-        if (!fentonData) {
-            return null;
-        }
-
-        // Determine category based on percentiles
-        if (weightKg < fentonData.p10) {
-            return {
-                key: 'sga',
-                label: 'SGA (Small for Gestational Age)',
-                fullLabel: 'Small for Gestational Age',
-                percentile: '< 10th percentile',
-                color: 'warning',
-                risk: 'Hypoglycemia, polycythemia, hypothermia, neurodevelopmental delays'
-            };
-        } else if (weightKg <= fentonData.p90) {
-            return {
-                key: 'aga',
-                label: 'AGA (Appropriate for Gestational Age)',
-                fullLabel: 'Appropriate for Gestational Age',
-                percentile: '10th-90th percentile',
-                color: 'success',
-                risk: null
-            };
-        } else {
-            return {
-                key: 'lga',
-                label: 'LGA (Large for Gestational Age)',
-                fullLabel: 'Large for Gestational Age',
-                percentile: '> 90th percentile',
-                color: 'warning',
-                risk: 'Birth trauma, hypoglycemia, respiratory distress, increased cesarean section risk'
-            };
+    // Fenton 2013 weight curves, STG Tanzania 2019, Annex 10.
+    // Traced from the printed chart, so approximate. Weeks 24..44 every 2 weeks, kg.
+    fentonData: {
+        F: {
+            p3: [0.43, 0.49, 0.56, 0.7, 0.99, 1.39, 1.84, 2.25, 2.58, 2.89, 3.21],
+            p10: [0.49, 0.59, 0.71, 0.91, 1.21, 1.62, 2.07, 2.49, 2.82, 3.15, 3.51],
+            p50: [0.61, 0.79, 1.02, 1.31, 1.68, 2.13, 2.6, 3.05, 3.42, 3.79, 4.19],
+            p90: [0.74, 1.01, 1.3, 1.69, 2.15, 2.67, 3.2, 3.7, 4.11, 4.49, 4.98],
+            p97: [0.81, 1.09, 1.43, 1.85, 2.37, 2.9, 3.49, 4.04, 4.47, 4.92, 5.4]
+        },
+        M: {
+            p3: [0.45, 0.52, 0.62, 0.77, 1.06, 1.47, 1.92, 2.34, 2.74, 3.12, 3.51],
+            p10: [0.51, 0.63, 0.77, 0.98, 1.31, 1.72, 2.17, 2.59, 2.99, 3.39, 3.8],
+            p50: [0.65, 0.84, 1.07, 1.38, 1.79, 2.25, 2.72, 3.15, 3.57, 4.01, 4.49],
+            p90: [0.78, 1.04, 1.35, 1.74, 2.23, 2.77, 3.29, 3.75, 4.19, 4.7, 5.27],
+            p97: [0.85, 1.13, 1.47, 1.86, 2.38, 3.01, 3.56, 4.04, 4.51, 4.99]
         }
     },
 
-    // Get Fenton percentile data for specific GA and sex
-    getFentonPercentile(gaWeeks, sex) {
-        // Simplified Fenton 2025 data (from growth-charts.json)
-        const fentonData = {
-            M: {
-                24: { p3: 0.52, p10: 0.56, p50: 0.65, p90: 0.75, p97: 0.81 },
-                26: { p3: 0.68, p10: 0.74, p50: 0.87, p90: 1.01, p97: 1.10 },
-                28: { p3: 0.88, p10: 0.96, p50: 1.13, p90: 1.32, p97: 1.44 },
-                30: { p3: 1.13, p10: 1.23, p50: 1.45, p90: 1.69, p97: 1.84 },
-                32: { p3: 1.42, p10: 1.55, p50: 1.83, p90: 2.13, p97: 2.31 },
-                34: { p3: 1.77, p10: 1.93, p50: 2.28, p90: 2.65, p97: 2.87 },
-                36: { p3: 2.17, p10: 2.37, p50: 2.80, p90: 3.25, p97: 3.51 },
-                38: { p3: 2.62, p10: 2.86, p50: 3.37, p90: 3.91, p97: 4.22 },
-                40: { p3: 3.10, p10: 3.38, p50: 3.98, p90: 4.61, p97: 4.97 },
-                42: { p3: 3.58, p10: 3.91, p50: 4.60, p90: 5.33, p97: 5.74 }
-            },
-            F: {
-                24: { p3: 0.49, p10: 0.53, p50: 0.62, p90: 0.72, p97: 0.78 },
-                26: { p3: 0.64, p10: 0.69, p50: 0.82, p90: 0.95, p97: 1.03 },
-                28: { p3: 0.82, p10: 0.89, p50: 1.05, p90: 1.23, p97: 1.34 },
-                30: { p3: 1.05, p10: 1.14, p50: 1.35, p90: 1.57, p97: 1.71 },
-                32: { p3: 1.32, p10: 1.43, p50: 1.70, p90: 1.98, p97: 2.15 },
-                34: { p3: 1.63, p10: 1.77, p50: 2.10, p90: 2.45, p97: 2.66 },
-                36: { p3: 1.99, p10: 2.16, p50: 2.56, p90: 2.98, p97: 3.23 },
-                38: { p3: 2.39, p10: 2.60, p50: 3.08, p90: 3.58, p97: 3.88 },
-                40: { p3: 2.84, p10: 3.09, p50: 3.64, p90: 4.23, p97: 4.58 },
-                42: { p3: 3.29, p10: 3.58, p50: 4.22, p90: 4.90, p97: 5.30 }
-            }
-        };
+    // Curve values at any age (weeks, may be fractional)
+    getFentonPercentile(weeks, sex) {
+        const table = this.fentonData[sex];
+        if (!table || weeks < 24 || weeks > 44) return null;
+        const i = Math.min(Math.floor((weeks - 24) / 2), 9);
+        const f = (weeks - 24 - i * 2) / 2;
+        const at = v => v[i] + (v[i + 1] - v[i]) * f;
+        return { p3: at(table.p3), p10: at(table.p10), p50: at(table.p50), p90: at(table.p90), p97: at(table.p97) };
+    },
 
-        if (gaWeeks < 24 || gaWeeks > 42) {
-            return null;
+    // Approximate z-score, interpolated between the five curves
+    getZScore(weightKg, weeks, sex) {
+        const d = this.getFentonPercentile(weeks, sex);
+        if (!d) return null;
+        const pts = [[d.p3, -1.881], [d.p10, -1.282], [d.p50, 0], [d.p90, 1.282], [d.p97, 1.881]];
+        let i = 0;
+        while (i < 3 && weightKg > pts[i + 1][0]) i++;
+        const [[w1, z1], [w2, z2]] = [pts[i], pts[i + 1]];
+        return z1 + (weightKg - w1) / (w2 - w1) * (z2 - z1);
+    },
+
+    // Weight for Gestational Age (SGA, AGA, LGA)
+    getWeightForGA(weightKg, gaWeeks, sex) {
+        const d = this.getFentonPercentile(gaWeeks, sex);
+        if (!d) return null;
+        if (weightKg < d.p10) {
+            return { key: 'sga', label: 'SGA (Small for Gestational Age)', fullLabel: 'Small for Gestational Age',
+                percentile: '< 10th percentile', color: 'warning',
+                risk: 'Hypoglycemia, polycythemia, hypothermia, neurodevelopmental delays' };
         }
-
-        return fentonData[sex]?.[gaWeeks] || null;
+        if (weightKg <= d.p90) {
+            return { key: 'aga', label: 'AGA (Appropriate for Gestational Age)', fullLabel: 'Appropriate for Gestational Age',
+                percentile: '10th-90th percentile', color: 'success', risk: null };
+        }
+        return { key: 'lga', label: 'LGA (Large for Gestational Age)', fullLabel: 'Large for Gestational Age',
+            percentile: '> 90th percentile', color: 'warning',
+            risk: 'Birth trauma, hypoglycemia, respiratory distress, increased cesarean section risk' };
     }
 };
 

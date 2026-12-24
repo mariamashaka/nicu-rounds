@@ -25,7 +25,7 @@ const PatientCard = {
         // Birth weight categories
         const birthWeightCat = Calculations.getBirthWeightCategory(patient.birthWeight);
         const weightForGA = patient.gaWeeks && patient.sex ? 
-            Calculations.getWeightForGA(patient.birthWeight, patient.gaWeeks, patient.sex) : null;
+            Calculations.getWeightForGA(patient.birthWeight, patient.gaWeeks + (patient.gaDays || 0) / 7, patient.sex) : null;
 
         // Current weight and growth analysis
         const weightAnalysis = this.analyzeWeightGrowth(patient);
@@ -111,6 +111,8 @@ const PatientCard = {
                 </div>
 
                 ${WeightChart.card(patient)}
+
+                ${GrowthChart.card(patient)}
 
                 <!-- Current Status Card -->
                 ${weightAnalysis.hasCurrentWeight ? `
@@ -323,7 +325,7 @@ const PatientCard = {
 
                 // Current weight for GA
                 if (patient.gaWeeks && patient.sex) {
-                    const currentGA = patient.gaWeeks + Math.floor(dol / 7);
+                    const currentGA = patient.gaWeeks + ((patient.gaDays || 0) + dol) / 7;
                     result.currentWeightForGA = Calculations.getWeightForGA(
                         lastRound.weight, 
                         currentGA, 
