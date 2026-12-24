@@ -1,21 +1,18 @@
 {
   "app": {
-    "title": "NICU Rounds"
+    "title": "NICU Round"
   },
-  
   "nav": {
     "patients": "Active Patients",
     "archive": "Archive",
     "statistics": "Statistics"
   },
-  
   "patients": {
     "empty_title": "No Active Patients",
     "empty_message": "Click the + button below to add your first patient",
     "add_patient": "Add Patient",
     "search": "Search patients..."
   },
-  
   "patient": {
     "name": "Patient Name",
     "sex": "Sex",
@@ -28,9 +25,9 @@
     "current_weight": "Current Weight",
     "ga": "Gestational Age",
     "dol": "Day of Life",
-    "dpa": "Day Post Admission"
+    "dpa": "Day Post Admission",
+    "info": "Patient Information"
   },
-  
   "vitals": {
     "title": "Vital Signs",
     "heart_rate": "Heart Rate",
@@ -44,7 +41,6 @@
     "warning": "Warning",
     "critical": "Critical"
   },
-  
   "diagnosis": {
     "title": "Diagnoses",
     "select": "Select diagnosis",
@@ -58,7 +54,6 @@
     "macrosomia": "Macrosomia",
     "iugr": "IUGR (Intrauterine Growth Restriction)"
   },
-  
   "examination": {
     "title": "Clinical Examination",
     "activity": "Activity Level",
@@ -73,7 +68,6 @@
     "yes": "Yes",
     "no": "No"
   },
-  
   "treatment": {
     "title": "Current Treatment",
     "medications": "Medications",
@@ -84,14 +78,12 @@
     "phototherapy": "Phototherapy",
     "iv_fluids": "IV Fluids"
   },
-  
   "plan": {
     "title": "Plan for Today",
     "investigations": "Investigations",
     "changes": "Treatment Changes",
     "monitoring": "Monitoring"
   },
-  
   "actions": {
     "save": "Save",
     "cancel": "Cancel",
@@ -101,14 +93,15 @@
     "print": "Print",
     "export": "Export"
   },
-  
   "archive": {
     "title": "Archived Patients",
     "discharged": "Discharged",
     "transferred": "Transferred",
-    "deceased": "Deceased"
+    "deceased": "Deceased",
+    "empty_title": "No Archived Patients",
+    "empty_message": "Discharged, transferred, or deceased patients will appear here",
+    "heading": "Archive"
   },
-  
   "statistics": {
     "title": "Department Statistics",
     "total_patients": "Total Patients",
@@ -117,12 +110,13 @@
     "by_diagnosis": "By Diagnosis",
     "outcomes": "Outcomes"
   },
-  
   "common": {
     "loading": "Loading...",
     "error": "Error",
     "success": "Success",
     "confirm": "Confirm",
-    "close": "Close"
-  }
+    "close": "Close",
+    "back": "Back to List"
+  },
+  "loading": "Loading..."
 }

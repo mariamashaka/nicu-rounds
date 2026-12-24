@@ -125,8 +125,10 @@ button {
     box-shadow: 2px 2px 0 var(--color-text-on-accent);
 }
 
-.btn-icon:hover {
-    background: var(--color-background);
+.btn-icon:hover,
+.btn-icon:focus,
+.btn-icon:active {
+    background: var(--color-accent);
 }
 
 /* Floating action button: yolk with pixel shadow */
@@ -233,4 +235,11 @@ input:focus, select:focus, textarea:focus {
         font-size: var(--font-size-sm);
         padding: var(--spacing-sm);
     }
+}
+
+/* Three tabs must fit a narrow phone; long words wrap instead of pushing the page sideways */
+.nav-tab { min-width: 0; white-space: normal; }
+.empty-state, .empty-state h2 { text-align: center; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+    .nav-tab { font-size: 0.85rem; padding: var(--spacing-sm) var(--spacing-xs); }
 }

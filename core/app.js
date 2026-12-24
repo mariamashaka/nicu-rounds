@@ -77,6 +77,9 @@ const App = {
             default:
                 content.innerHTML = '<p>Page not found</p>';
         }
+
+        // Translate the freshly rendered page
+        Language.applyTranslations();
     },
 
     // Render patient list page
@@ -141,14 +144,14 @@ const App = {
         if (archived.length === 0) {
             container.innerHTML = `
                 <div class="empty-state">
-                    <h2>No Archived Patients</h2>
-                    <p>Discharged, transferred, or deceased patients will appear here</p>
+                    <h2 data-translate="archive.empty_title">No Archived Patients</h2>
+                    <p data-translate="archive.empty_message">Discharged, transferred, or deceased patients will appear here</p>
                 </div>
             `;
             return;
         }
 
-        container.innerHTML = '<h2>Archive</h2><div class="archive-list">' + 
+        container.innerHTML = '<h2 data-translate="archive.heading">Archive</h2><div class="archive-list">' + 
             archived.map(p => `
                 <div class="archive-item card">
                     <h3>${p.name}</h3>
@@ -167,19 +170,19 @@ const App = {
 
         container.innerHTML = `
             <div class="statistics">
-                <h2>Department Statistics</h2>
+                <h2 data-translate="statistics.title">Department Statistics</h2>
                 <div class="stats-grid">
                     <div class="stat-card card">
                         <div class="stat-value">${allPatients.length}</div>
-                        <div class="stat-label">Total Patients</div>
+                        <div class="stat-label" data-translate="statistics.total_patients">Total Patients</div>
                     </div>
                     <div class="stat-card card">
                         <div class="stat-value">${active.length}</div>
-                        <div class="stat-label">Currently Active</div>
+                        <div class="stat-label" data-translate="statistics.active">Currently Active</div>
                     </div>
                     <div class="stat-card card">
                         <div class="stat-value">${archived.length}</div>
-                        <div class="stat-label">Archived</div>
+                        <div class="stat-label" data-translate="statistics.archived">Archived</div>
                     </div>
                 </div>
             </div>

@@ -1,21 +1,18 @@
 {
   "app": {
-    "title": "NICU Rounds"
+    "title": "NICU Round"
   },
-  
   "nav": {
     "patients": "Wagonjwa Hai",
     "archive": "Kumbukumbu",
     "statistics": "Takwimu"
   },
-  
   "patients": {
     "empty_title": "Hakuna Wagonjwa Hai",
     "empty_message": "Bonyeza kitufe cha + hapo chini kuongeza mgonjwa wa kwanza",
     "add_patient": "Ongeza Mgonjwa",
     "search": "Tafuta wagonjwa..."
   },
-  
   "patient": {
     "name": "Jina la Mgonjwa",
     "sex": "Jinsia",
@@ -28,9 +25,9 @@
     "current_weight": "Uzito wa Sasa",
     "ga": "Umri wa Mimba",
     "dol": "Siku ya Maisha",
-    "dpa": "Siku Baada ya Kulazwa"
+    "dpa": "Siku Baada ya Kulazwa",
+    "info": "Taarifa za Mgonjwa"
   },
-  
   "vitals": {
     "title": "Vital Signs",
     "heart_rate": "Mapigo ya Moyo",
@@ -44,7 +41,6 @@
     "warning": "Onyo",
     "critical": "Hatari"
   },
-  
   "diagnosis": {
     "title": "Magonjwa",
     "select": "Chagua ugonjwa",
@@ -58,7 +54,6 @@
     "macrosomia": "Macrosomia",
     "iugr": "IUGR (Intrauterine Growth Restriction)"
   },
-  
   "examination": {
     "title": "Uchunguzi wa Kimwili",
     "activity": "Hali ya Uchaji",
@@ -73,7 +68,6 @@
     "yes": "Ndio",
     "no": "Hapana"
   },
-  
   "treatment": {
     "title": "Matibabu ya Sasa",
     "medications": "Dawa",
@@ -84,14 +78,12 @@
     "phototherapy": "Taa ya Njano",
     "iv_fluids": "Maji ya Mishipa"
   },
-  
   "plan": {
     "title": "Mpango wa Leo",
     "investigations": "Vipimo",
     "changes": "Mabadiliko ya Matibabu",
     "monitoring": "Ufuatiliaji"
   },
-  
   "actions": {
     "save": "Hifadhi",
     "cancel": "Ghairi",
@@ -101,14 +93,15 @@
     "print": "Chapisha",
     "export": "Hamisha"
   },
-  
   "archive": {
     "title": "Wagonjwa wa Kumbukumbu",
     "discharged": "Wameachwa",
     "transferred": "Wamehamishwa",
-    "deceased": "Wamefariki"
+    "deceased": "Wamefariki",
+    "empty_title": "Hakuna Wagonjwa wa Kumbukumbu",
+    "empty_message": "Wagonjwa walioruhusiwa, waliohamishwa au waliofariki wataonekana hapa",
+    "heading": "Kumbukumbu"
   },
-  
   "statistics": {
     "title": "Takwimu za Idara",
     "total_patients": "Jumla ya Wagonjwa",
@@ -117,12 +110,13 @@
     "by_diagnosis": "Kwa Ugonjwa",
     "outcomes": "Matokeo"
   },
-  
   "common": {
     "loading": "Inapakia...",
     "error": "Kosa",
     "success": "Imefanikiwa",
     "confirm": "Thibitisha",
-    "close": "Funga"
-  }
+    "close": "Funga",
+    "back": "Rudi kwenye Orodha"
+  },
+  "loading": "Inapakia..."
 }
