@@ -1,8 +1,9 @@
 // NICU Rounds App - Language Module
-// Handles translation between English and Swahili
+// Handles translation between English, Swahili and Russian
 
 const Language = {
     current: 'en',
+    order: ['en', 'sw', 'ru'],
     translations: {},
 
     // Initialize language system
@@ -16,11 +17,10 @@ const Language = {
     // Load translation files
     async loadTranslations() {
         try {
-            const enResponse = await fetch('languages/en.json?v=3');
-            const swResponse = await fetch('languages/sw.json?v=3');
-            
-            this.translations.en = this.flatten(await enResponse.json());
-            this.translations.sw = this.flatten(await swResponse.json());
+            for (const lang of this.order) {
+                const response = await fetch(`languages/${lang}.json?v=10`);
+                this.translations[lang] = this.flatten(await response.json());
+            }
         } catch (error) {
             console.error('Failed to load translations:', error);
             // Fallback to basic translations
@@ -42,9 +42,9 @@ const Language = {
     },
 
     // Get translated text
-    t(key) {
-        const translation = this.translations[this.current]?.[key];
-        return translation || key;
+    t(key, vars = {}) {
+        const text = this.translations[this.current]?.[key] || this.translations.en?.[key] || key;
+        return text.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? vars[name] : m));
     },
 
     // Switch language
@@ -53,12 +53,12 @@ const Language = {
         Storage.setLanguage(lang);
         this.applyTranslations();
         this.updateLanguageButton();
+        App.refresh();
     },
 
-    // Toggle between English and Swahili
+    // EN -> SW -> RU -> EN
     toggle() {
-        const newLang = this.current === 'en' ? 'sw' : 'en';
-        this.setLanguage(newLang);
+        this.setLanguage(this.order[(this.order.indexOf(this.current) + 1) % this.order.length]);
     },
 
     // Apply translations to all elements with data-translate attribute
@@ -79,7 +79,7 @@ const Language = {
 
     // Get current language name
     getCurrentLanguageName() {
-        return this.current === 'en' ? 'English' : 'Kiswahili';
+        return { en: 'English', sw: 'Kiswahili', ru: 'Русский' }[this.current];
     }
 };
 

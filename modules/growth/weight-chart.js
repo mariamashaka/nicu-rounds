@@ -6,29 +6,29 @@ const WeightChart = {
     },
 
     points(patient) {
-        const list = [{ day: 0, weight: patient.birthWeight, label: 'Birth' }];
+        const list = [{ day: 0, weight: patient.birthWeight, label: 'birth' }];
         if (patient.admissionWeight) {
-            list.push({ day: this.dayOfLife(patient.dateOfBirth, patient.admissionDate), weight: patient.admissionWeight, label: 'Admission' });
+            list.push({ day: this.dayOfLife(patient.dateOfBirth, patient.admissionDate), weight: patient.admissionWeight, label: 'admission' });
         }
         (patient.rounds || []).filter(r => r.weight).forEach(r => {
             const date = new Date(r.timestamp).toLocaleDateString('en-CA');
-            list.push({ day: this.dayOfLife(patient.dateOfBirth, date), weight: r.weight, label: 'Round' });
+            list.push({ day: this.dayOfLife(patient.dateOfBirth, date), weight: r.weight, label: 'round' });
         });
         return list.filter(p => p.day >= 0).sort((a, b) => a.day - b.day);
     },
 
     status(patient) {
         const pts = this.points(patient);
-        if (pts.length < 2) return { level: 'info', text: 'Only birth weight is recorded. Weigh the baby to see the trend.' };
+        const say = (level, key, vars) => ({ level, text: Language.t(key, vars) });
+        if (pts.length < 2) return say('info', 'wc.only_birth');
         const last = pts[pts.length - 1];
         const change = (last.weight - patient.birthWeight) / patient.birthWeight * 100;
-        const pct = Math.abs(change).toFixed(1);
-        if (change >= 0) return { level: 'success', text: `Day ${last.day}: ${pct}% above birth weight.` };
-        const loss = -change;
-        if (loss > 15) return { level: 'danger', text: `Day ${last.day}: lost ${pct}% of birth weight. More than 15%.` };
-        if (loss > 10) return { level: 'warning', text: `Day ${last.day}: lost ${pct}% of birth weight. More than 10%.` };
-        if (last.day > 14) return { level: 'warning', text: `Day ${last.day}: still ${pct}% below birth weight. Should be regained by day 14.` };
-        return { level: 'success', text: `Day ${last.day}: lost ${pct}% of birth weight. Within normal (up to 10%).` };
+        const vars = { n: last.day, p: Math.abs(change).toFixed(1) };
+        if (change >= 0) return say('success', 'wc.above', vars);
+        if (-change > 15) return say('danger', 'wc.over15', vars);
+        if (-change > 10) return say('warning', 'wc.over10', vars);
+        if (last.day > 14) return say('warning', 'wc.late', vars);
+        return say('success', 'wc.normal', vars);
     },
 
     svg(patient) {
@@ -53,21 +53,21 @@ const WeightChart = {
 
         return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Weight by day of life">
             ${grid}
-            ${line(bw, 'var(--color-primary)', 'birth weight')}
+            ${line(bw, 'var(--color-primary)', Language.t('wc.line'))}
             ${line(bw * 0.9, '#D9A400', '-10%')}
             ${line(bw * 0.85, 'var(--color-danger)', '-15%')}
             <polyline fill="none" stroke="var(--color-primary-dark)" stroke-width="2.5" points="${pts.map(p => `${x(p.day)},${y(p.weight)}`).join(' ')}"/>
-            ${pts.map(p => `<circle cx="${x(p.day)}" cy="${y(p.weight)}" r="4.5" fill="var(--color-accent)" stroke="var(--color-primary-dark)" stroke-width="2"><title>${p.label}, day ${p.day}: ${p.weight} kg</title></circle>`).join('')}
-            ${text((L + W) / 2, H - 4, 'day of life', 'middle')}
+            ${pts.map(p => `<circle cx="${x(p.day)}" cy="${y(p.weight)}" r="4.5" fill="var(--color-accent)" stroke="var(--color-primary-dark)" stroke-width="2"><title>${Language.t('wc.' + p.label)}, ${Language.t('wc.row', { n: p.day })}: ${p.weight} ${Language.t('card.kg')}</title></circle>`).join('')}
+            ${text((L + W) / 2, H - 4, Language.t('wc.axis'), 'middle')}
         </svg>`;
     },
 
     card(patient) {
         const s = this.status(patient);
         const rows = this.points(patient).map(p =>
-            `<div class="birth-row"><span class="info-label">Day ${p.day} · ${p.label}</span><span class="info-value">${p.weight} kg</span></div>`).join('');
+            `<div class="birth-row"><span class="info-label">${Language.t('wc.row', { n: p.day })} · ${Language.t('wc.' + p.label)}</span><span class="info-value">${p.weight} ${Language.t('card.kg')}</span></div>`).join('');
         return `<div class="card" style="margin-top: 1rem;">
-            <h2>Weight Chart</h2>
+            <h2>${Language.t('wc.title')}</h2>
             <div class="alert alert-${s.level}" style="margin-top: 1rem;">${s.text}</div>
             ${this.svg(patient)}
             ${rows}

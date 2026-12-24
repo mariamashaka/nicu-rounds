@@ -46,6 +46,12 @@ const App = {
         }
     },
 
+    // Redraw the current screen after a language change (forms are left alone)
+    refresh() {
+        if (document.querySelector('.patient-detail')) PatientCard.show(PatientCard.currentPatientId);
+        else if (document.querySelector('#appContent .patient-grid, #appContent .empty-state, #appContent .statistics, #appContent .archive-list')) this.loadPage(this.currentPage);
+    },
+
     // Load a specific page
     loadPage(pageName) {
         console.log('Loading page:', pageName);
@@ -115,21 +121,21 @@ const App = {
                     </div>
                     <div class="patient-info">
                         <div class="info-row">
-                            <span class="label">DOL:</span>
+                            <span class="label">${Language.t('list.dol')}:</span>
                             <span class="value">${dol}</span>
                         </div>
                         <div class="info-row">
-                            <span class="label">DPA:</span>
+                            <span class="label">${Language.t('list.dpa')}:</span>
                             <span class="value">${dpa}</span>
                         </div>
                         <div class="info-row">
-                            <span class="label">Birth Weight:</span>
-                            <span class="value">${patient.birthWeight} kg</span>
+                            <span class="label">${Language.t('list.bw')}:</span>
+                            <span class="value">${patient.birthWeight} ${Language.t('card.kg')}</span>
                         </div>
                         ${patient.currentWeight ? `
                             <div class="info-row">
-                                <span class="label">Current:</span>
-                                <span class="value">${patient.currentWeight} kg</span>
+                                <span class="label">${Language.t('list.current')}:</span>
+                                <span class="value">${patient.currentWeight} ${Language.t('card.kg')}</span>
                             </div>
                         ` : ''}
                     </div>

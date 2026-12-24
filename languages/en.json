@@ -118,5 +118,127 @@
     "close": "Close",
     "back": "Back to List"
   },
-  "loading": "Loading..."
+  "loading": "Loading...",
+  "card": {
+    "dol": "Day of life",
+    "ga": "GA at birth",
+    "pma": "now {a}",
+    "weight_now": "Weight now",
+    "birth_weight": "Birth weight",
+    "born": "Born",
+    "admitted": "Admitted",
+    "day": "day {n}",
+    "from": "From",
+    "apgar": "APGAR",
+    "none": "not recorded",
+    "g": "{n} g",
+    "wk": "wk",
+    "reminder": "Weight not measured for {n} days. Weigh the baby today!",
+    "status": "Current status",
+    "age": "Age",
+    "days": "{n} days",
+    "measured": "Measured {n} day(s) ago",
+    "change": "Weight change",
+    "gain": "Average daily gain",
+    "g_day": "{n} g/day",
+    "wfg_now": "Current weight for GA",
+    "rounds": "Daily rounds",
+    "add_round": "+ Add daily round",
+    "no_rounds": "No rounds recorded yet.",
+    "vitals": "Vitals",
+    "view": "View details",
+    "actions": "Patient actions",
+    "discharge": "Discharge",
+    "transfer": "Transfer",
+    "deceased": "Mark deceased",
+    "confirm_discharged": "Discharge this patient?",
+    "confirm_transferred": "Transfer this patient?",
+    "confirm_deceased": "Mark this patient as deceased?",
+    "reason": "Reason:",
+    "archived": "Patient archived",
+    "not_found": "Patient not found",
+    "kg": "kg"
+  },
+  "maturity": {
+    "extremely_preterm": "Extremely preterm",
+    "very_preterm": "Very preterm",
+    "late_preterm": "Moderate/late preterm",
+    "term": "Term",
+    "post_term": "Post-term"
+  },
+  "bw": {
+    "elbw": "ELBW",
+    "vlbw": "VLBW",
+    "lbw": "LBW",
+    "normal": "Normal birth weight"
+  },
+  "wfg": {
+    "sga": "SGA",
+    "aga": "AGA",
+    "lga": "LGA"
+  },
+  "popup": {
+    "maturity": "Gestational age categories",
+    "bw": "Birth weight risks",
+    "wfg": "Weight for GA risks",
+    "ga_extreme": "Extremely preterm: under 28 weeks",
+    "ga_very": "Very preterm: 28 to 31+6 weeks",
+    "ga_late": "Moderate/late preterm: 32 to 36+6 weeks",
+    "ga_term": "Term: 37 to 41+6 weeks",
+    "ga_post": "Post-term: 42 weeks or more"
+  },
+  "risk": {
+    "all_vlbw": "All VLBW risks",
+    "delay": "Severe developmental delays",
+    "cld": "Chronic lung disease",
+    "resp": "Respiratory distress",
+    "ivh": "Intraventricular haemorrhage",
+    "nec": "Necrotizing enterocolitis",
+    "rop": "Retinopathy of prematurity",
+    "hypothermia": "Hypothermia",
+    "hypoglycemia": "Hypoglycaemia",
+    "feeding": "Feeding difficulties",
+    "infection": "Increased infection risk",
+    "polycythemia": "Polycythaemia",
+    "neuro": "Neurodevelopmental delays",
+    "trauma": "Birth trauma",
+    "caesarean": "Higher chance of caesarean section"
+  },
+  "wc": {
+    "title": "Weight chart",
+    "birth": "Birth",
+    "admission": "Admission",
+    "round": "Round",
+    "row": "Day {n}",
+    "only_birth": "Only birth weight is recorded. Weigh the baby to see the trend.",
+    "above": "Day {n}: {p}% above birth weight.",
+    "over15": "Day {n}: lost {p}% of birth weight. More than 15%.",
+    "over10": "Day {n}: lost {p}% of birth weight. More than 10%.",
+    "late": "Day {n}: still {p}% below birth weight. Should be regained by day 14.",
+    "normal": "Day {n}: lost {p}% of birth weight. Within normal (up to 10%).",
+    "line": "birth weight",
+    "axis": "day of life"
+  },
+  "gc": {
+    "title": "Fenton growth chart",
+    "z": "z ≈ {z}, percentile {band}",
+    "below": "below 3",
+    "above": "above 97",
+    "change": "z change",
+    "axis": "weeks (GA + age)",
+    "source": "Fenton 2013, STG Tanzania 2019, Annex 10. Traced from the printed chart: approximate (not for weeks above 44)."
+  },
+  "list": {
+    "dol": "Day of life",
+    "dpa": "Days admitted",
+    "bw": "Birth weight",
+    "current": "Now"
+  },
+  "form": {
+    "admission_weight": "Admission weight (kg), if different day",
+    "ga_weeks": "GA (weeks)",
+    "ga_days": "GA (days)",
+    "select": "Select...",
+    "added": "Patient added"
+  }
 }

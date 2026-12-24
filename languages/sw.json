@@ -118,5 +118,127 @@
     "close": "Funga",
     "back": "Rudi kwenye Orodha"
   },
-  "loading": "Inapakia..."
+  "loading": "Inapakia...",
+  "card": {
+    "dol": "Siku ya maisha",
+    "ga": "Umri wa mimba",
+    "pma": "sasa {a}",
+    "weight_now": "Uzito sasa",
+    "birth_weight": "Uzito wa kuzaliwa",
+    "born": "Alizaliwa",
+    "admitted": "Alilazwa",
+    "day": "siku {n}",
+    "from": "Alitoka",
+    "apgar": "APGAR",
+    "none": "haijaandikwa",
+    "g": "g {n}",
+    "wk": "wiki",
+    "reminder": "Uzito haujapimwa kwa siku {n}. Mpime mtoto leo!",
+    "status": "Hali ya sasa",
+    "age": "Umri",
+    "days": "siku {n}",
+    "measured": "Ulipimwa siku {n} zilizopita",
+    "change": "Mabadiliko ya uzito",
+    "gain": "Ongezeko la wastani kwa siku",
+    "g_day": "g {n} kwa siku",
+    "wfg_now": "Uzito wa sasa kwa umri wa mimba",
+    "rounds": "Mizunguko ya kila siku",
+    "add_round": "+ Ongeza mzunguko",
+    "no_rounds": "Bado hakuna mzunguko ulioandikwa.",
+    "vitals": "Vital signs",
+    "view": "Tazama",
+    "actions": "Hatua za mgonjwa",
+    "discharge": "Ruhusu",
+    "transfer": "Hamisha",
+    "deceased": "Amefariki",
+    "confirm_discharged": "Umruhusu mgonjwa huyu?",
+    "confirm_transferred": "Umhamishe mgonjwa huyu?",
+    "confirm_deceased": "Uandike kwamba mgonjwa huyu amefariki?",
+    "reason": "Sababu:",
+    "archived": "Mgonjwa amewekwa kwenye kumbukumbu",
+    "not_found": "Mgonjwa hapatikani",
+    "kg": "kg"
+  },
+  "maturity": {
+    "extremely_preterm": "Njiti sana kupita kiasi",
+    "very_preterm": "Njiti sana",
+    "late_preterm": "Njiti wa wastani",
+    "term": "Amekomaa (term)",
+    "post_term": "Amepitiliza muda"
+  },
+  "bw": {
+    "elbw": "ELBW",
+    "vlbw": "VLBW",
+    "lbw": "LBW",
+    "normal": "Uzito wa kawaida"
+  },
+  "wfg": {
+    "sga": "SGA",
+    "aga": "AGA",
+    "lga": "LGA"
+  },
+  "popup": {
+    "maturity": "Makundi ya umri wa mimba",
+    "bw": "Hatari za uzito wa kuzaliwa",
+    "wfg": "Hatari za uzito kwa umri wa mimba",
+    "ga_extreme": "Njiti sana kupita kiasi: chini ya wiki 28",
+    "ga_very": "Njiti sana: wiki 28 hadi 31+6",
+    "ga_late": "Njiti wa wastani: wiki 32 hadi 36+6",
+    "ga_term": "Amekomaa: wiki 37 hadi 41+6",
+    "ga_post": "Amepitiliza muda: wiki 42 au zaidi"
+  },
+  "risk": {
+    "all_vlbw": "Hatari zote za VLBW",
+    "delay": "Ucheleweshaji mkubwa wa ukuaji",
+    "cld": "Ugonjwa sugu wa mapafu",
+    "resp": "Shida ya kupumua",
+    "ivh": "Damu kuvuja ndani ya ubongo",
+    "nec": "Necrotizing enterocolitis (NEC)",
+    "rop": "Retinopathy of prematurity (ROP)",
+    "hypothermia": "Joto la mwili kushuka",
+    "hypoglycemia": "Sukari kushuka",
+    "feeding": "Shida ya kunyonya",
+    "infection": "Hatari kubwa ya maambukizi",
+    "polycythemia": "Wingi wa chembe nyekundu",
+    "neuro": "Ucheleweshaji wa ukuaji wa neva",
+    "trauma": "Majeraha ya uzazi",
+    "caesarean": "Uwezekano mkubwa wa upasuaji (CS)"
+  },
+  "wc": {
+    "title": "Chati ya uzito",
+    "birth": "Kuzaliwa",
+    "admission": "Kulazwa",
+    "round": "Mzunguko",
+    "row": "Siku {n}",
+    "only_birth": "Kuna uzito wa kuzaliwa tu. Mpime mtoto ili kuona mwelekeo.",
+    "above": "Siku {n}: {p}% juu ya uzito wa kuzaliwa.",
+    "over15": "Siku {n}: amepungua {p}% ya uzito wa kuzaliwa. Zaidi ya 15%.",
+    "over10": "Siku {n}: amepungua {p}% ya uzito wa kuzaliwa. Zaidi ya 10%.",
+    "late": "Siku {n}: bado {p}% chini ya uzito wa kuzaliwa. Ulitakiwa kurudi ifikapo siku ya 14.",
+    "normal": "Siku {n}: amepungua {p}% ya uzito wa kuzaliwa. Ni kawaida (hadi 10%).",
+    "line": "uzito wa kuzaliwa",
+    "axis": "siku ya maisha"
+  },
+  "gc": {
+    "title": "Chati ya ukuaji ya Fenton",
+    "z": "z ≈ {z}, percentile {band}",
+    "below": "chini ya 3",
+    "above": "juu ya 97",
+    "change": "mabadiliko ya z",
+    "axis": "wiki (umri wa mimba + umri)",
+    "source": "Fenton 2013, STG Tanzania 2019, Annex 10. Imenakiliwa kutoka chati iliyochapishwa: ni makadirio (si kwa wiki zaidi ya 44)."
+  },
+  "list": {
+    "dol": "Siku ya maisha",
+    "dpa": "Siku tangu kulazwa",
+    "bw": "Uzito wa kuzaliwa",
+    "current": "Sasa"
+  },
+  "form": {
+    "admission_weight": "Uzito wa kulazwa (kg), kama ni siku nyingine",
+    "ga_weeks": "Umri wa mimba (wiki)",
+    "ga_days": "Umri wa mimba (siku)",
+    "select": "Chagua...",
+    "added": "Mgonjwa ameongezwa"
+  }
 }

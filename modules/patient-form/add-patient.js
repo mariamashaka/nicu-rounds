@@ -4,6 +4,7 @@ const AddPatientForm = {
     show() {
         const modal = this.createModal();
         document.body.appendChild(modal);
+        Language.applyTranslations();
         
         // Focus first input
         setTimeout(() => {
@@ -36,7 +37,7 @@ const AddPatientForm = {
                                 <span data-translate="patient.sex">Sex</span> *
                             </label>
                             <select id="patientSex" class="form-input" required>
-                                <option value="">Select...</option>
+                                <option value="" data-translate="form.select">Select...</option>
                                 <option value="M" data-translate="patient.male">Male</option>
                                 <option value="F" data-translate="patient.female">Female</option>
                             </select>
@@ -44,7 +45,7 @@ const AddPatientForm = {
 
                         <div class="form-group">
                             <label class="form-label" for="birthWeight">
-                                <span data-translate="patient.birth_weight">Birth Weight (kg)</span> *
+                                <span data-translate="patient.birth_weight">Birth Weight</span> (kg) *
                             </label>
                             <input type="number" id="birthWeight" class="form-input" 
                                    step="0.001" min="0.3" max="6" required>
@@ -52,7 +53,7 @@ const AddPatientForm = {
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="admissionWeight">Admission Weight (kg), if different day</label>
+                        <label class="form-label" for="admissionWeight" data-translate="form.admission_weight">Admission Weight (kg), if different day</label>
                         <input type="number" id="admissionWeight" class="form-input" step="0.001" min="0.3" max="8">
                     </div>
 
@@ -82,13 +83,13 @@ const AddPatientForm = {
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label" for="gaWeeks">GA (weeks)</label>
+                            <label class="form-label" for="gaWeeks" data-translate="form.ga_weeks">GA (weeks)</label>
                             <input type="number" id="gaWeeks" class="form-input" 
                                    min="20" max="45" placeholder="38">
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="gaDays">GA (days)</label>
+                            <label class="form-label" for="gaDays" data-translate="form.ga_days">GA (days)</label>
                             <input type="number" id="gaDays" class="form-input" 
                                    min="0" max="6" placeholder="0">
                         </div>
@@ -164,7 +165,7 @@ const AddPatientForm = {
         App.loadPage('patients');
         
         // Show success message
-        alert('Patient added successfully!');
+        alert(Language.t('form.added'));
     },
 
     close() {

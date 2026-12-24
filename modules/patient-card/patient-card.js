@@ -8,7 +8,7 @@ const PatientCard = {
         const patient = Storage.getPatient(patientId);
         
         if (!patient) {
-            alert('Patient not found');
+            alert(Language.t('card.not_found'));
             return;
         }
 
@@ -30,85 +30,53 @@ const PatientCard = {
         // Current weight and growth analysis
         const weightAnalysis = this.analyzeWeightGrowth(patient);
 
+        const t = (key, vars) => Language.t(key, vars);
+        const points = WeightChart.points(patient);
+        const now = points[points.length - 1];
+        const change = (now.weight - patient.birthWeight) / patient.birthWeight * 100;
+        const grams = kg => t('card.g', { n: Math.round(kg * 1000) });
+        const date = value => value ? value.split('-').reverse().join('.') : t('card.none');
+        const ageDays = (patient.gaDays || 0) + WeightChart.dayOfLife(patient.dateOfBirth, new Date().toLocaleDateString('en-CA'));
+        const pma = patient.gaWeeks ? `${patient.gaWeeks + Math.floor(ageDays / 7)}+${ageDays % 7}` : '';
+        const apgar = patient.apgarScores || {};
+        const source = patient.admissionSource && patient.admissionSource !== 'Not specified' ? patient.admissionSource : t('card.none');
+        const chip = (label, color, type, key) => `<button type="button" class="chip chip-${color}" ${type ? `onclick="PatientCard.showInfo('${type}', '${key}')"` : 'disabled'}>${label}${type ? ' ℹ️' : ''}</button>`;
+        const cell = (label, value, extra = '') => `<div class="summary-cell"><span class="info-label">${label}</span><span class="summary-value">${value}</span>${extra ? `<span class="summary-extra">${extra}</span>` : ''}</div>`;
+
         return `
             <div class="patient-detail">
-                <!-- Header -->
                 <div class="patient-detail-header">
-                    <button class="btn btn-secondary" onclick="App.loadPage('patients')">
-                        ← <span data-translate="common.back">Back to List</span>
-                    </button>
-                    <h1>${patient.name}</h1>
+                    <button class="btn btn-secondary btn-sm" onclick="App.loadPage('patients')">← ${t('common.back')}</button>
+                </div>
+
+                <!-- Compact summary: who this is -->
+                <div class="card summary">
+                    <div class="summary-title">
+                        <h1>${patient.name}</h1>
+                        <span class="sex-badge ${patient.sex}">${t(patient.sex === 'M' ? 'patient.male' : 'patient.female')}</span>
+                    </div>
+                    <div class="chips">
+                        ${maturity ? chip(t('maturity.' + maturity.key), maturity.key === 'term' ? 'success' : 'warning', 'maturity', maturity.key) : ''}
+                        ${chip(t('bw.' + birthWeightCat.key), birthWeightCat.color, birthWeightCat.risk ? 'birthWeight' : '', birthWeightCat.key)}
+                        ${weightForGA ? chip(t('wfg.' + weightForGA.key), weightForGA.color, weightForGA.risk ? 'weightForGA' : '', weightForGA.key) : ''}
+                    </div>
+                    <div class="summary-grid">
+                        ${cell(t('card.dol'), dol)}
+                        ${cell(t('card.ga'), patient.gaWeeks ? `${patient.gaWeeks}+${patient.gaDays || 0}` : t('card.none'), pma ? t('card.pma', { a: pma }) : '')}
+                        ${cell(t('card.weight_now'), grams(now.weight), points.length > 1 ? `${change > 0 ? '+' : ''}${change.toFixed(1)}%` : '')}
+                        ${cell(t('card.birth_weight'), grams(patient.birthWeight))}
+                        ${cell(t('card.admitted'), date(patient.admissionDate), t('card.day', { n: dpa }))}
+                        ${cell(t('card.born'), date(patient.dateOfBirth))}
+                        ${cell(t('card.from'), source)}
+                        ${cell(t('card.apgar'), apgar.oneMin != null ? `${apgar.oneMin} / ${apgar.fiveMin ?? '-'} / ${apgar.tenMin ?? '-'}` : t('card.none'))}
+                    </div>
                 </div>
 
                 ${weightAnalysis.reminder ? `
                     <div class="alert alert-warning" style="margin-top: 1rem;">
-                        🔔 <strong>Reminder:</strong> Weight not measured for ${weightAnalysis.daysSinceLastWeight} days - please weigh baby today!
+                        🔔 ${t('card.reminder', { n: weightAnalysis.daysSinceLastWeight })}
                     </div>
                 ` : ''}
-
-                <!-- Birth Data Card -->
-                <div class="card" style="margin-top: 1rem;">
-                    <h2>Birth Data & Assessment</h2>
-                    <div style="margin-top: 1rem;">
-                        
-                        <!-- Facts -->
-                        <div class="birth-section">
-                            <h3>Birth Facts</h3>
-                            ${patient.gaWeeks ? `
-                                <div class="birth-row">
-                                    <div class="info-label">Gestational Age</div>
-                                    <div class="info-value">${patient.gaWeeks}+${patient.gaDays || 0} weeks</div>
-                                </div>
-                            ` : ''}
-                            <div class="birth-row">
-                                <div class="info-label">Birth Weight</div>
-                                <div class="info-value">${patient.birthWeight} kg (${(patient.birthWeight * 1000).toFixed(0)}g)</div>
-                            </div>
-                            ${patient.apgarScores.oneMin ? `
-                                <div class="birth-row">
-                                    <div class="info-label">APGAR Scores</div>
-                                    <div class="info-value">
-                                        ${patient.apgarScores.oneMin} / ${patient.apgarScores.fiveMin || '-'} / ${patient.apgarScores.tenMin || '-'}
-                                    </div>
-                                </div>
-                            ` : ''}
-                        </div>
-
-                        <!-- Assessment -->
-                        <div class="birth-section">
-                            <h3>Clinical Assessment</h3>
-                            ${patient.gaWeeks ? `
-                                <div class="birth-row">
-                                    <div class="info-label">Maturity Category</div>
-                                    <div class="info-value">
-                                        ${maturity.label}
-                                        <button class="btn-info-icon" onclick="PatientCard.showInfo('maturity', '${maturity.key}')" title="Learn more">ℹ️</button>
-                                    </div>
-                                </div>
-                            ` : ''}
-                            <div class="birth-row">
-                                <div class="info-label">Birth Weight Category</div>
-                                <div class="info-value">
-                                    <span class="badge badge-${birthWeightCat.color}">${birthWeightCat.label}</span>
-                                    ${birthWeightCat.risk ? `
-                                        <button class="btn-info-icon" onclick="PatientCard.showInfo('birthWeight', '${birthWeightCat.key}')" title="Risks">ℹ️</button>
-                                    ` : ''}
-                                </div>
-                            </div>
-                            ${weightForGA ? `
-                                <div class="birth-row">
-                                    <div class="info-label">Weight for GA</div>
-                                    <div class="info-value">
-                                        <span class="badge badge-${weightForGA.color}">${weightForGA.label}</span>
-                                        ${weightForGA.risk ? `
-                                            <button class="btn-info-icon" onclick="PatientCard.showInfo('weightForGA', '${weightForGA.key}')" title="Risks">ℹ️</button>
-                                        ` : ''}
-                                    </div>
-                                </div>
-                            ` : ''}
-                        </div>
-                    </div>
-                </div>
 
                 ${WeightChart.card(patient)}
 
@@ -117,24 +85,24 @@ const PatientCard = {
                 <!-- Current Status Card -->
                 ${weightAnalysis.hasCurrentWeight ? `
                     <div class="card" style="margin-top: 1rem; border-left: 4px solid var(--color-success);">
-                        <h2>Current Status</h2>
+                        <h2>${t('card.status')}</h2>
                         <div class="patient-info-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
                             <div>
-                                <div class="info-label">Age</div>
+                                <div class="info-label">${t('card.age')}</div>
                                 <div class="info-value">
-                                    DOL: ${dol} days
+                                    ${t('card.dol')}: ${dol}
                                     ${patient.gaWeeks ? `<br>PMA: ${patient.gaWeeks + Math.floor(dol/7)}+${dol % 7} weeks` : ''}
                                 </div>
                             </div>
                             <div>
-                                <div class="info-label">Current Weight</div>
+                                <div class="info-label">${t('card.weight_now')}</div>
                                 <div class="info-value">
-                                    ${weightAnalysis.currentWeight} kg
-                                    <div class="text-small text-muted">Measured ${weightAnalysis.daysSinceLastWeight} day(s) ago</div>
+                                    ${weightAnalysis.currentWeight} ${t('card.kg')}
+                                    <div class="text-small text-muted">${t('card.measured', { n: weightAnalysis.daysSinceLastWeight })}</div>
                                 </div>
                             </div>
                             <div>
-                                <div class="info-label">Weight Change</div>
+                                <div class="info-label">${t('card.change')}</div>
                                 <div class="info-value">
                                     ${weightAnalysis.weightChange > 0 ? '📈' : '📉'} 
                                     ${weightAnalysis.weightChangeDisplay}
@@ -144,18 +112,18 @@ const PatientCard = {
                                 </div>
                             </div>
                             <div>
-                                <div class="info-label">Average Daily Gain</div>
+                                <div class="info-label">${t('card.gain')}</div>
                                 <div class="info-value">
-                                    ${weightAnalysis.avgDailyGain} g/day
+                                    ${t('card.g_day', { n: weightAnalysis.avgDailyGain })}
                                     ${weightAnalysis.gainStatus === 'good' ? '✅' : '⚠️'}
                                 </div>
                             </div>
                             ${weightAnalysis.currentWeightForGA ? `
                                 <div>
-                                    <div class="info-label">Current Weight for GA</div>
+                                    <div class="info-label">${t('card.wfg_now')}</div>
                                     <div class="info-value">
                                         <span class="badge badge-${weightAnalysis.currentWeightForGA.color}">
-                                            ${weightAnalysis.currentWeightForGA.label}
+                                            ${t('wfg.' + weightAnalysis.currentWeightForGA.key)}
                                         </span>
                                     </div>
                                 </div>
@@ -164,37 +132,12 @@ const PatientCard = {
                     </div>
                 ` : ''}
 
-                <!-- Patient Info (Sex, Admission) -->
-                <div class="card" style="margin-top: 1rem;">
-                    <h2 data-translate="patient.info">Patient Information</h2>
-                    <div class="patient-info-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
-                        <div>
-                            <div class="info-label" data-translate="patient.sex">Sex</div>
-                            <div class="info-value">
-                                <span class="sex-badge ${patient.sex}">${patient.sex === 'M' ? 'Male' : 'Female'}</span>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="info-label" data-translate="patient.dol">Day of Life</div>
-                            <div class="info-value">${dol} days</div>
-                        </div>
-                        <div>
-                            <div class="info-label" data-translate="patient.dpa">Day Post Admission</div>
-                            <div class="info-value">${dpa} days</div>
-                        </div>
-                        <div>
-                            <div class="info-label">Admission Source</div>
-                            <div class="info-value">${patient.admissionSource || 'Not specified'}</div>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Rounds History -->
                 <div class="card" style="margin-top: 1rem;">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <h2>Daily Rounds</h2>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;">
+                        <h2>${t('card.rounds')}</h2>
                         <button class="btn btn-primary" onclick="DailyRoundForm.show('${patient.id}')">
-                            + Add Daily Round
+                            ${t('card.add_round')}
                         </button>
                     </div>
                     
@@ -203,16 +146,16 @@ const PatientCard = {
 
                 <!-- Actions -->
                 <div class="card" style="margin-top: 1rem;">
-                    <h3>Patient Actions</h3>
+                    <h3>${t('card.actions')}</h3>
                     <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
                         <button class="btn btn-secondary" onclick="PatientCard.archivePatient('${patient.id}', 'discharged')">
-                            Discharge
+                            ${t('card.discharge')}
                         </button>
                         <button class="btn btn-secondary" onclick="PatientCard.archivePatient('${patient.id}', 'transferred')">
-                            Transfer
+                            ${t('card.transfer')}
                         </button>
                         <button class="btn btn-danger" onclick="PatientCard.archivePatient('${patient.id}', 'deceased')">
-                            Mark Deceased
+                            ${t('card.deceased')}
                         </button>
                     </div>
                 </div>
@@ -224,7 +167,7 @@ const PatientCard = {
         if (!patient.rounds || patient.rounds.length === 0) {
             return `
                 <p class="text-muted" style="margin-top: 1rem;">
-                    No rounds recorded yet. Click "Add Daily Round" to start.
+                    ${Language.t('card.no_rounds')}
                 </p>
             `;
         }
@@ -240,7 +183,7 @@ const PatientCard = {
                                 <h4>${Calculations.formatDateTime(round.timestamp)}</h4>
                                 ${round.vitals ? `
                                     <div style="margin-top: 0.5rem; font-size: 0.9rem;">
-                                        <strong>Vitals:</strong> 
+                                        <strong>${Language.t('card.vitals')}:</strong> 
                                         HR ${round.vitals.heartRate}, 
                                         RR ${round.vitals.respRate}, 
                                         T ${round.vitals.temperature}°C, 
@@ -249,7 +192,7 @@ const PatientCard = {
                                 ` : ''}
                             </div>
                             <button class="btn btn-secondary btn-sm" onclick="DailyRoundForm.view('${patient.id}', ${patient.rounds.length - 1 - index})">
-                                View Details
+                                ${Language.t('card.view')}
                             </button>
                         </div>
                     </div>
@@ -259,20 +202,11 @@ const PatientCard = {
     },
 
     archivePatient(patientId, status) {
-        const statusNames = {
-            'discharged': 'discharge',
-            'transferred': 'transfer', 
-            'deceased': 'mark as deceased'
-        };
-
-        const confirmed = confirm(`Are you sure you want to ${statusNames[status]} this patient?`);
-        
-        if (confirmed) {
-            const reason = prompt(`Reason for ${statusNames[status]}:`) || 'Not specified';
-            Storage.archivePatient(patientId, status, reason);
-            App.loadPage('patients');
-            alert('Patient archived successfully');
-        }
+        if (!confirm(Language.t('card.confirm_' + status))) return;
+        const reason = prompt(Language.t('card.reason')) || 'Not specified';
+        Storage.archivePatient(patientId, status, reason);
+        App.loadPage('patients');
+        alert(Language.t('card.archived'));
     },
 
     // Analyze weight growth
@@ -340,27 +274,23 @@ const PatientCard = {
 
     // Show info popups
     showInfo(type, category) {
+        const t = key => Language.t(key);
         if (type === 'maturity') {
             const keys = ['extremely_preterm', 'very_preterm', 'late_preterm', 'term', 'post_term'];
-            InfoPopup.show('Gestational Age Categories', InfoPopup.list([
-                'Extremely Preterm: &lt;28 weeks',
-                'Very Preterm: 28-31+6 weeks',
-                'Moderate/Late Preterm: 32-36+6 weeks',
-                'Term: 37-41+6 weeks',
-                'Post-term: ≥42 weeks'
-            ], keys.indexOf(category)));
+            const rows = ['ga_extreme', 'ga_very', 'ga_late', 'ga_term', 'ga_post'].map(k => t('popup.' + k));
+            InfoPopup.show(t('popup.maturity'), InfoPopup.list(rows, keys.indexOf(category)));
             return;
         }
 
         const risks = {
-            'elbw': ['All VLBW risks', 'Severe developmental delays', 'Chronic lung disease'],
-            'vlbw': ['Respiratory distress', 'Intraventricular hemorrhage', 'Necrotizing enterocolitis', 'Retinopathy of prematurity'],
-            'lbw': ['Hypothermia', 'Hypoglycemia', 'Feeding difficulties', 'Increased infection risk'],
-            'sga': ['Hypoglycemia', 'Polycythemia', 'Hypothermia', 'Neurodevelopmental delays'],
-            'lga': ['Birth trauma', 'Hypoglycemia', 'Respiratory distress', 'Increased cesarean section risk']
+            elbw: ['all_vlbw', 'delay', 'cld'],
+            vlbw: ['resp', 'ivh', 'nec', 'rop'],
+            lbw: ['hypothermia', 'hypoglycemia', 'feeding', 'infection'],
+            sga: ['hypoglycemia', 'polycythemia', 'hypothermia', 'neuro'],
+            lga: ['trauma', 'hypoglycemia', 'resp', 'caesarean']
         };
-        const title = type === 'birthWeight' ? 'Birth Weight Category Risks' : 'Weight for GA Risks';
-        InfoPopup.show(title, InfoPopup.list(risks[category] || []));
+        InfoPopup.show(t(type === 'birthWeight' ? 'popup.bw' : 'popup.wfg'),
+            InfoPopup.list((risks[category] || []).map(k => t('risk.' + k))));
     }
 };
 
