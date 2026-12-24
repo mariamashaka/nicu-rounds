@@ -110,6 +110,8 @@ const PatientCard = {
                     </div>
                 </div>
 
+                ${WeightChart.card(patient)}
+
                 <!-- Current Status Card -->
                 ${weightAnalysis.hasCurrentWeight ? `
                     <div class="card" style="margin-top: 1rem; border-left: 4px solid var(--color-success);">
@@ -156,11 +158,6 @@ const PatientCard = {
                                     </div>
                                 </div>
                             ` : ''}
-                        </div>
-                        <div style="margin-top: 1rem;">
-                            <button class="btn btn-secondary" onclick="PatientCard.showGrowthChart('${patient.id}')">
-                                📊 View Growth Chart
-                            </button>
                         </div>
                     </div>
                 ` : ''}
@@ -362,11 +359,6 @@ const PatientCard = {
         };
         const title = type === 'birthWeight' ? 'Birth Weight Category Risks' : 'Weight for GA Risks';
         InfoPopup.show(title, InfoPopup.list(risks[category] || []));
-    },
-
-    // Show growth chart (placeholder for now)
-    showGrowthChart(patientId) {
-        alert('Growth chart visualization - coming soon!\n\nThis will show:\n- Fenton percentile curves\n- Baby\'s weight points over time\n- Growth trajectory');
     }
 };
 

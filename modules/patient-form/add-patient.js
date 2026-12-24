@@ -47,8 +47,13 @@ const AddPatientForm = {
                                 <span data-translate="patient.birth_weight">Birth Weight (kg)</span> *
                             </label>
                             <input type="number" id="birthWeight" class="form-input" 
-                                   step="0.1" min="0.3" max="6" required>
+                                   step="0.001" min="0.3" max="6" required>
                         </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="admissionWeight">Admission Weight (kg), if different day</label>
+                        <input type="number" id="admissionWeight" class="form-input" step="0.001" min="0.3" max="8">
                     </div>
 
                     <div class="form-row">
@@ -135,6 +140,7 @@ const AddPatientForm = {
             sex: document.getElementById('patientSex').value,
             dateOfBirth: document.getElementById('dateOfBirth').value,
             birthWeight: parseFloat(document.getElementById('birthWeight').value),
+            admissionWeight: parseFloat(document.getElementById('admissionWeight').value) || null,
             admissionDate: document.getElementById('admissionDate').value,
             admissionSource: document.getElementById('admissionSource').value || 'Not specified',
             status: 'active',

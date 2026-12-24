@@ -85,7 +85,7 @@ const DailyRoundForm = {
                             <label class="form-label" for="currentWeight">
                                 Current Weight <span class="text-small text-muted">(kg) - optional</span>
                             </label>
-                            <input type="number" id="currentWeight" class="form-input" step="0.01" min="0.3" max="8"
+                            <input type="number" id="currentWeight" class="form-input" step="0.001" min="0.3" max="8"
                                    placeholder="Leave empty if not measured today">
                         </div>
                     </fieldset>
