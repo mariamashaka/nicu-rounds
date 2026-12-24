@@ -49,23 +49,23 @@ const PatientCard = {
                 <!-- Birth Data Card -->
                 <div class="card" style="margin-top: 1rem;">
                     <h2>Birth Data & Assessment</h2>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1rem;">
+                    <div style="margin-top: 1rem;">
                         
-                        <!-- LEFT: Facts -->
-                        <div style="border-right: 2px solid var(--color-border); padding-right: 1rem;">
-                            <h3 style="font-size: 1rem; color: var(--color-text-secondary); margin-bottom: 1rem;">Birth Facts</h3>
+                        <!-- Facts -->
+                        <div class="birth-section">
+                            <h3>Birth Facts</h3>
                             ${patient.gaWeeks ? `
-                                <div style="margin-bottom: 0.75rem;">
+                                <div class="birth-row">
                                     <div class="info-label">Gestational Age</div>
                                     <div class="info-value">${patient.gaWeeks}+${patient.gaDays || 0} weeks</div>
                                 </div>
                             ` : ''}
-                            <div style="margin-bottom: 0.75rem;">
+                            <div class="birth-row">
                                 <div class="info-label">Birth Weight</div>
                                 <div class="info-value">${patient.birthWeight} kg (${(patient.birthWeight * 1000).toFixed(0)}g)</div>
                             </div>
                             ${patient.apgarScores.oneMin ? `
-                                <div style="margin-bottom: 0.75rem;">
+                                <div class="birth-row">
                                     <div class="info-label">APGAR Scores</div>
                                     <div class="info-value">
                                         ${patient.apgarScores.oneMin} / ${patient.apgarScores.fiveMin || '-'} / ${patient.apgarScores.tenMin || '-'}
@@ -74,19 +74,19 @@ const PatientCard = {
                             ` : ''}
                         </div>
 
-                        <!-- RIGHT: Assessment -->
-                        <div style="padding-left: 1rem;">
-                            <h3 style="font-size: 1rem; color: var(--color-text-secondary); margin-bottom: 1rem;">Clinical Assessment</h3>
+                        <!-- Assessment -->
+                        <div class="birth-section">
+                            <h3>Clinical Assessment</h3>
                             ${patient.gaWeeks ? `
-                                <div style="margin-bottom: 0.75rem;">
+                                <div class="birth-row">
                                     <div class="info-label">Maturity Category</div>
                                     <div class="info-value">
                                         ${maturity.label}
-                                        <button class="btn-info-icon" onclick="PatientCard.showInfo('maturity')" title="Learn more">ℹ️</button>
+                                        <button class="btn-info-icon" onclick="PatientCard.showInfo('maturity', '${maturity.key}')" title="Learn more">ℹ️</button>
                                     </div>
                                 </div>
                             ` : ''}
-                            <div style="margin-bottom: 0.75rem;">
+                            <div class="birth-row">
                                 <div class="info-label">Birth Weight Category</div>
                                 <div class="info-value">
                                     <span class="badge badge-${birthWeightCat.color}">${birthWeightCat.label}</span>
@@ -96,7 +96,7 @@ const PatientCard = {
                                 </div>
                             </div>
                             ${weightForGA ? `
-                                <div style="margin-bottom: 0.75rem;">
+                                <div class="birth-row">
                                     <div class="info-label">Weight for GA</div>
                                     <div class="info-value">
                                         <span class="badge badge-${weightForGA.color}">${weightForGA.label}</span>
@@ -341,34 +341,27 @@ const PatientCard = {
 
     // Show info popups
     showInfo(type, category) {
-        let title = '';
-        let content = '';
-
         if (type === 'maturity') {
-            title = 'Gestational Age Categories';
-            content = `Extremely Preterm: <28 weeks
-Very Preterm: 28-31+6 weeks
-Moderate/Late Preterm: 32-36+6 weeks
-Term: 37-41+6 weeks
-Post-term: ≥42 weeks`;
-        } else if (type === 'birthWeight') {
-            const risks = {
-                'elbw': 'All VLBW risks plus severe developmental delays, chronic lung disease',
-                'vlbw': 'Respiratory distress, intraventricular hemorrhage, necrotizing enterocolitis, retinopathy of prematurity',
-                'lbw': 'Hypothermia, hypoglycemia, feeding difficulties, increased infection risk'
-            };
-            title = 'Birth Weight Category Risks';
-            content = `Associated Risks:\n\n${risks[category]}`;
-        } else if (type === 'weightForGA') {
-            const risks = {
-                'sga': 'Hypoglycemia, polycythemia, hypothermia, neurodevelopmental delays',
-                'lga': 'Birth trauma, hypoglycemia, respiratory distress, increased cesarean section risk'
-            };
-            title = 'Weight for GA Risks';
-            content = `Associated Risks:\n\n${risks[category]}`;
+            const keys = ['extremely_preterm', 'very_preterm', 'late_preterm', 'term', 'post_term'];
+            InfoPopup.show('Gestational Age Categories', InfoPopup.list([
+                'Extremely Preterm: &lt;28 weeks',
+                'Very Preterm: 28-31+6 weeks',
+                'Moderate/Late Preterm: 32-36+6 weeks',
+                'Term: 37-41+6 weeks',
+                'Post-term: ≥42 weeks'
+            ], keys.indexOf(category)));
+            return;
         }
 
-        alert(`${title}\n\n${content}`);
+        const risks = {
+            'elbw': ['All VLBW risks', 'Severe developmental delays', 'Chronic lung disease'],
+            'vlbw': ['Respiratory distress', 'Intraventricular hemorrhage', 'Necrotizing enterocolitis', 'Retinopathy of prematurity'],
+            'lbw': ['Hypothermia', 'Hypoglycemia', 'Feeding difficulties', 'Increased infection risk'],
+            'sga': ['Hypoglycemia', 'Polycythemia', 'Hypothermia', 'Neurodevelopmental delays'],
+            'lga': ['Birth trauma', 'Hypoglycemia', 'Respiratory distress', 'Increased cesarean section risk']
+        };
+        const title = type === 'birthWeight' ? 'Birth Weight Category Risks' : 'Weight for GA Risks';
+        InfoPopup.show(title, InfoPopup.list(risks[category] || []));
     },
 
     // Show growth chart (placeholder for now)

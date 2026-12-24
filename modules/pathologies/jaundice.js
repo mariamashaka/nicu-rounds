@@ -449,35 +449,28 @@ const JaundiceModule = {
 
     // Show Kramer info
     showKramerInfo() {
-        alert(`Kramer Score - Visual Assessment of Jaundice
-
-Grade 1: Head and neck only
-Grade 2: Extends to trunk above umbilicus  
-Grade 3: Extends to lower trunk below umbilicus to knees
-Grade 4: Extends to forearms and lower legs below knees
-Grade 5: Extends to palms and soles
-
-Assess by applying gentle pressure to skin in good natural light.
-
-Source: Tanzania National Guideline for Neonatal Care and Establishment of Neonatal Care Unit 2019`);
+        InfoPopup.show('Kramer Score', `<p>Visual Assessment of Jaundice</p>
+            ${InfoPopup.list([
+                'Grade 1: Head and neck only',
+                'Grade 2: Extends to trunk above umbilicus',
+                'Grade 3: Extends to lower trunk below umbilicus to knees',
+                'Grade 4: Extends to forearms and lower legs below knees',
+                'Grade 5: Extends to palms and soles'
+            ])}
+            <p>Assess by applying gentle pressure to skin in good natural light.</p>
+            <p class="popup-source">Source: Tanzania National Guideline for Neonatal Care and Establishment of Neonatal Care Unit 2019</p>`);
     },
 
     // Show mother blood info
     showMotherBloodInfo() {
-        alert(`Mother's blood group matters because:
-
-• O positive mother → Baby can be A, B, or AB
-  Risk: ABO incompatibility (maternal antibodies attack baby's RBCs)
-
-• Rh-negative mother → Baby can be Rh-positive  
-  Risk: Rh incompatibility (if mother sensitized)
-
-• Mother unavailable → Cannot determine compatibility risk
-  Safer to test baby for antibodies (Coombs test)
-
-If risk present → Direct Coombs test recommended to detect antibodies on baby's red blood cells
-
-Source: AAP 2004 Recommendations 2.1.1 & 2.1.2`);
+        InfoPopup.show("Mother's blood group", `<p>It matters because:</p>
+            ${InfoPopup.list([
+                '<strong>O positive mother</strong> → Baby can be A, B, or AB<br>Risk: ABO incompatibility (maternal antibodies attack baby\'s RBCs)',
+                '<strong>Rh-negative mother</strong> → Baby can be Rh-positive<br>Risk: Rh incompatibility (if mother sensitized)',
+                '<strong>Mother unavailable</strong> → Cannot determine compatibility risk<br>Safer to test baby for antibodies (Coombs test)'
+            ])}
+            <p>If risk present → Direct Coombs test recommended to detect antibodies on baby's red blood cells</p>
+            <p class="popup-source">Source: AAP 2004 Recommendations 2.1.1 &amp; 2.1.2</p>`);
     },
 
     // Get all investigations data

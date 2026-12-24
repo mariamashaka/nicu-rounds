@@ -481,3 +481,21 @@ legend {
         padding: var(--spacing-sm) var(--spacing-md);
     }
 }
+
+/* Birth data: sections one under another, label left, value right */
+.birth-section + .birth-section { margin-top: var(--spacing-lg); padding-top: var(--spacing-md); border-top: 2px solid var(--color-border); }
+.birth-section h3 { font-size: 1rem; margin-bottom: var(--spacing-sm); }
+.birth-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding: 6px 0; }
+.birth-row .info-label { flex: 0 1 45%; min-width: 0; }
+.birth-row .info-value { flex: 1 1 45%; min-width: 0; text-align: right; }
+.birth-row .badge { display: inline-block; white-space: normal; }
+
+/* Info window */
+.popup-list { list-style: none; margin: 0 0 var(--spacing-md); padding: 0; }
+.popup-list li { padding: 8px 12px; margin-bottom: 6px; background: var(--color-primary-light); border-radius: 10px; }
+.popup-list li.active { background: var(--color-accent); font-weight: var(--font-weight-heavy); }
+.popup-body p { margin-bottom: var(--spacing-sm); }
+.popup-source { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.popup-ok { width: 100%; justify-content: center; }
+#infoPopup { z-index: 2000; }
+.app-content { padding-bottom: 96px; }
