@@ -58,6 +58,10 @@ const App = {
             }
         });
 
+        // The add button belongs to the patient list only
+        const fab = document.getElementById('addPatientBtn');
+        if (fab) fab.style.display = pageName === 'patients' ? '' : 'none';
+
         // Update current page
         this.currentPage = pageName;
 
@@ -196,6 +200,7 @@ const App = {
 
     // Open patient detail page
     openPatient(patientId) {
+        document.getElementById('addPatientBtn').style.display = 'none';
         PatientCard.show(patientId);
     }
 };
