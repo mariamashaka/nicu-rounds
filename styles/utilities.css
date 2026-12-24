@@ -173,22 +173,22 @@
 
 .badge-success {
     background-color: rgba(134, 239, 172, 0.2);
-    color: #059669;
+    color: var(--color-success);
 }
 
 .badge-warning {
     background-color: rgba(251, 191, 36, 0.2);
-    color: #d97706;
+    color: var(--color-warning);
 }
 
 .badge-danger {
     background-color: rgba(248, 113, 113, 0.2);
-    color: #dc2626;
+    color: var(--color-danger);
 }
 
 .badge-info {
     background-color: rgba(96, 165, 250, 0.2);
-    color: #2563eb;
+    color: var(--color-info);
 }
 
 /* Alert Boxes */
@@ -202,25 +202,25 @@
 .alert-success {
     background-color: rgba(134, 239, 172, 0.1);
     border-left-color: var(--color-success);
-    color: #059669;
+    color: var(--color-success);
 }
 
 .alert-warning {
     background-color: rgba(251, 191, 36, 0.1);
     border-left-color: var(--color-warning);
-    color: #d97706;
+    color: var(--color-warning);
 }
 
 .alert-danger {
     background-color: rgba(248, 113, 113, 0.1);
     border-left-color: var(--color-danger);
-    color: #dc2626;
+    color: var(--color-danger);
 }
 
 .alert-info {
     background-color: rgba(96, 165, 250, 0.1);
     border-left-color: var(--color-info);
-    color: #2563eb;
+    color: var(--color-info);
 }
 
 /* Buttons */
@@ -261,7 +261,7 @@
 }
 
 .btn-danger:hover {
-    background-color: #dc2626;
+    background-color: #9B2D22;
 }
 
 /* Modal/Dialog */
@@ -340,5 +340,144 @@
     
     .form-row {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Block design: violet blocks, light plates, yolk accents, pixel icons ===== */
+
+.app-title::before,
+.patient-header h3::before,
+.card > h2::before,
+.empty-state::before,
+.modal-title::before {
+    content: '';
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-right: 0.4em;
+    vertical-align: -0.12em;
+    background: center / contain no-repeat;
+}
+.app-title::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges' fill='%23FFD23F'%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='6' y='1' width='1' height='1'/%3E%3Crect x='0' y='2' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='5' y='2' width='1' height='1'/%3E%3Crect x='6' y='2' width='1' height='1'/%3E%3Crect x='7' y='2' width='1' height='1'/%3E%3Crect x='0' y='3' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='2' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='4' y='3' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='6' y='3' width='1' height='1'/%3E%3Crect x='7' y='3' width='1' height='1'/%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='1' y='4' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='3' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='5' y='4' width='1' height='1'/%3E%3Crect x='6' y='4' width='1' height='1'/%3E%3Crect x='7' y='4' width='1' height='1'/%3E%3Crect x='1' y='5' width='1' height='1'/%3E%3Crect x='2' y='5' width='1' height='1'/%3E%3Crect x='3' y='5' width='1' height='1'/%3E%3Crect x='4' y='5' width='1' height='1'/%3E%3Crect x='5' y='5' width='1' height='1'/%3E%3Crect x='6' y='5' width='1' height='1'/%3E%3Crect x='2' y='6' width='1' height='1'/%3E%3Crect x='3' y='6' width='1' height='1'/%3E%3Crect x='4' y='6' width='1' height='1'/%3E%3Crect x='5' y='6' width='1' height='1'/%3E%3Crect x='3' y='7' width='1' height='1'/%3E%3Crect x='4' y='7' width='1' height='1'/%3E%3C/svg%3E"); }
+.patient-header h3::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges' fill='%23FFD23F'%3E%3Crect x='3' y='0' width='1' height='1'/%3E%3Crect x='4' y='0' width='1' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='3' y='1' width='1' height='1'/%3E%3Crect x='4' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='5' y='2' width='1' height='1'/%3E%3Crect x='6' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='2' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='4' y='3' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='6' y='3' width='1' height='1'/%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='1' y='4' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='3' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='5' y='4' width='1' height='1'/%3E%3Crect x='6' y='4' width='1' height='1'/%3E%3Crect x='7' y='4' width='1' height='1'/%3E%3Crect x='0' y='5' width='1' height='1'/%3E%3Crect x='1' y='5' width='1' height='1'/%3E%3Crect x='2' y='5' width='1' height='1'/%3E%3Crect x='3' y='5' width='1' height='1'/%3E%3Crect x='4' y='5' width='1' height='1'/%3E%3Crect x='5' y='5' width='1' height='1'/%3E%3Crect x='6' y='5' width='1' height='1'/%3E%3Crect x='7' y='5' width='1' height='1'/%3E%3Crect x='1' y='6' width='1' height='1'/%3E%3Crect x='2' y='6' width='1' height='1'/%3E%3Crect x='3' y='6' width='1' height='1'/%3E%3Crect x='4' y='6' width='1' height='1'/%3E%3Crect x='5' y='6' width='1' height='1'/%3E%3Crect x='6' y='6' width='1' height='1'/%3E%3Crect x='2' y='7' width='1' height='1'/%3E%3Crect x='3' y='7' width='1' height='1'/%3E%3Crect x='4' y='7' width='1' height='1'/%3E%3Crect x='5' y='7' width='1' height='1'/%3E%3C/svg%3E"); }
+.card > h2::before, .modal-title::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges' fill='%23FFD23F'%3E%3Crect x='1' y='0' width='1' height='1'/%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='3' y='0' width='1' height='1'/%3E%3Crect x='4' y='0' width='1' height='1'/%3E%3Crect x='5' y='0' width='1' height='1'/%3E%3Crect x='6' y='0' width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='6' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='6' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='6' y='3' width='1' height='1'/%3E%3Crect x='1' y='4' width='1' height='1'/%3E%3Crect x='3' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='6' y='4' width='1' height='1'/%3E%3Crect x='1' y='5' width='1' height='1'/%3E%3Crect x='6' y='5' width='1' height='1'/%3E%3Crect x='1' y='6' width='1' height='1'/%3E%3Crect x='2' y='6' width='1' height='1'/%3E%3Crect x='3' y='6' width='1' height='1'/%3E%3Crect x='4' y='6' width='1' height='1'/%3E%3Crect x='5' y='6' width='1' height='1'/%3E%3Crect x='6' y='6' width='1' height='1'/%3E%3C/svg%3E"); }
+.empty-state::before {
+    display: block;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto var(--spacing-md);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges' fill='%23FFD23F'%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='6' y='1' width='1' height='1'/%3E%3Crect x='0' y='2' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='5' y='2' width='1' height='1'/%3E%3Crect x='6' y='2' width='1' height='1'/%3E%3Crect x='7' y='2' width='1' height='1'/%3E%3Crect x='0' y='3' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='2' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='4' y='3' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='6' y='3' width='1' height='1'/%3E%3Crect x='7' y='3' width='1' height='1'/%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='1' y='4' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='3' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='5' y='4' width='1' height='1'/%3E%3Crect x='6' y='4' width='1' height='1'/%3E%3Crect x='7' y='4' width='1' height='1'/%3E%3Crect x='1' y='5' width='1' height='1'/%3E%3Crect x='2' y='5' width='1' height='1'/%3E%3Crect x='3' y='5' width='1' height='1'/%3E%3Crect x='4' y='5' width='1' height='1'/%3E%3Crect x='5' y='5' width='1' height='1'/%3E%3Crect x='6' y='5' width='1' height='1'/%3E%3Crect x='2' y='6' width='1' height='1'/%3E%3Crect x='3' y='6' width='1' height='1'/%3E%3Crect x='4' y='6' width='1' height='1'/%3E%3Crect x='5' y='6' width='1' height='1'/%3E%3Crect x='3' y='7' width='1' height='1'/%3E%3Crect x='4' y='7' width='1' height='1'/%3E%3C/svg%3E");
+}
+
+/* Patient blocks and statistic blocks */
+.card.patient-card,
+.card.stat-card {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    border: 3px solid var(--color-primary-dark);
+    border-radius: 18px;
+    box-shadow: var(--shadow-pixel);
+}
+.card.patient-card:hover { border-color: var(--color-accent); }
+.patient-card .patient-header { border-bottom: 3px solid var(--color-accent); }
+.patient-card .patient-header h3,
+.patient-card .info-row .value { color: var(--color-text-inverse); font-weight: var(--font-weight-bold); }
+.patient-card .info-row .label { color: #E4DBF5; }
+.patient-card .sex-badge { background: var(--color-accent); color: var(--color-text-on-accent); }
+
+.stat-card .stat-value { color: var(--color-accent); font-weight: var(--font-weight-heavy); }
+.stat-card .stat-label { color: #E4DBF5; font-weight: var(--font-weight-bold); }
+.card.stat-card::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 40px;
+    margin: 0 auto var(--spacing-sm);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges' fill='%23FFD23F'%3E%3Crect x='6' y='0' width='1' height='1'/%3E%3Crect x='7' y='0' width='1' height='1'/%3E%3Crect x='6' y='1' width='1' height='1'/%3E%3Crect x='7' y='1' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='6' y='2' width='1' height='1'/%3E%3Crect x='7' y='2' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='4' y='3' width='1' height='1'/%3E%3Crect x='6' y='3' width='1' height='1'/%3E%3Crect x='7' y='3' width='1' height='1'/%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='1' y='4' width='1' height='1'/%3E%3Crect x='3' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='6' y='4' width='1' height='1'/%3E%3Crect x='7' y='4' width='1' height='1'/%3E%3Crect x='0' y='5' width='1' height='1'/%3E%3Crect x='1' y='5' width='1' height='1'/%3E%3Crect x='3' y='5' width='1' height='1'/%3E%3Crect x='4' y='5' width='1' height='1'/%3E%3Crect x='6' y='5' width='1' height='1'/%3E%3Crect x='7' y='5' width='1' height='1'/%3E%3Crect x='0' y='6' width='1' height='1'/%3E%3Crect x='1' y='6' width='1' height='1'/%3E%3Crect x='3' y='6' width='1' height='1'/%3E%3Crect x='4' y='6' width='1' height='1'/%3E%3Crect x='6' y='6' width='1' height='1'/%3E%3Crect x='7' y='6' width='1' height='1'/%3E%3Crect x='0' y='7' width='1' height='1'/%3E%3Crect x='1' y='7' width='1' height='1'/%3E%3Crect x='2' y='7' width='1' height='1'/%3E%3Crect x='3' y='7' width='1' height='1'/%3E%3Crect x='4' y='7' width='1' height='1'/%3E%3Crect x='5' y='7' width='1' height='1'/%3E%3Crect x='6' y='7' width='1' height='1'/%3E%3Crect x='7' y='7' width='1' height='1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Section cards: violet title band on top of a white card */
+.card > h2 {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    margin: calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)) 0;
+    padding: var(--spacing-sm) var(--card-padding);
+    border-bottom: 4px solid var(--color-accent);
+    border-radius: 9px 9px 0 0;
+    font-size: var(--font-size-lg);
+}
+.card:not(.patient-card) h3 { color: var(--color-primary) !important; }
+
+.patient-detail-header h1 { color: var(--color-primary); margin-top: var(--spacing-md); }
+
+.info-label {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+.info-value { font-weight: var(--font-weight-bold); }
+
+/* Form groups as light violet plates */
+fieldset {
+    background: var(--color-primary-light);
+    border: 2px solid var(--color-primary-dark) !important;
+    border-radius: 14px !important;
+    min-width: 0;
+}
+legend {
+    background: var(--color-primary);
+    color: var(--color-accent);
+    padding: 2px 12px;
+    border-radius: var(--radius-sm);
+    font-weight: var(--font-weight-heavy) !important;
+}
+.form-label { font-weight: var(--font-weight-bold); }
+
+/* Buttons with pixel shadow */
+.btn {
+    border-radius: 12px;
+    font-weight: var(--font-weight-heavy);
+    border: 2px solid var(--color-primary-dark);
+    box-shadow: 3px 3px 0 var(--color-primary-dark);
+}
+.btn-secondary { color: var(--color-primary); border: 2px solid var(--color-primary-dark); }
+.btn-danger { border-color: var(--color-text-primary); box-shadow: 3px 3px 0 var(--color-text-primary); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-primary-dark); }
+.btn-sm { padding: var(--spacing-xs) var(--spacing-md); font-size: var(--font-size-sm); }
+.btn-info-icon { background: var(--color-accent); border-radius: var(--radius-sm); padding: 0 6px; }
+
+/* Alerts and badges */
+.alert {
+    border: 3px solid;
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--color-text-primary);
+}
+.alert-success { background: #E6F4EC; border-color: var(--color-success); }
+.alert-warning { background: var(--color-accent-soft); border-color: var(--color-text-primary); color: var(--color-text-primary); }
+.alert-danger  { background: #FDECEA; border-color: var(--color-danger); color: #8E2A20; }
+.alert-info    { background: var(--color-primary-light); border-color: var(--color-primary-dark); color: var(--color-text-primary); }
+.badge { border: 2px solid currentColor; font-weight: var(--font-weight-heavy); }
+
+/* Modal window */
+.modal-overlay { background-color: rgba(30, 27, 46, 0.65); }
+.modal-content {
+    background: var(--color-background);
+    border: 3px solid var(--color-primary-dark);
+    border-radius: 18px;
+}
+.modal-header {
+    background: var(--color-primary);
+    margin: calc(-1 * var(--spacing-xl)) calc(-1 * var(--spacing-xl)) var(--spacing-lg);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-bottom: 4px solid var(--color-accent);
+}
+.modal-title, .modal-close, .modal-close:hover { color: var(--color-text-inverse); }
+
+@media (max-width: 768px) {
+    .modal-content { padding: var(--spacing-md); width: 96%; }
+    .modal-header {
+        margin: calc(-1 * var(--spacing-md)) calc(-1 * var(--spacing-md)) var(--spacing-md);
+        padding: var(--spacing-sm) var(--spacing-md);
     }
 }
