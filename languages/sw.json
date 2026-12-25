@@ -157,7 +157,9 @@
     "reason": "Sababu:",
     "archived": "Mgonjwa amewekwa kwenye kumbukumbu",
     "not_found": "Mgonjwa hapatikani",
-    "kg": "kg"
+    "kg": "kg",
+    "edit": "Hariri taarifa",
+    "ga_exam": "GA kwa uchunguzi"
   },
   "maturity": {
     "extremely_preterm": "Njiti sana kupita kiasi",
@@ -310,6 +312,7 @@
     "do_5": "MARA MOJA: bilirubin, phototherapy kali, fikiria exchange transfusion",
     "do_2young": "Anza phototherapy (chini ya siku 3), bilirubin na vipimo",
     "do_2": "Fuatilia, angalia anaemia; phototherapy kama ipo",
-    "todo": "Cha kufanya"
+    "todo": "Cha kufanya",
+    "maturity": "Umri wa mimba kwa uchunguzi"
   }
 }

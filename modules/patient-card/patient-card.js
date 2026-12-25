@@ -63,6 +63,7 @@ const PatientCard = {
                     <div class="summary-grid">
                         ${cell(t('card.dol'), dol)}
                         ${cell(t('card.ga'), patient.gaWeeks ? `${patient.gaWeeks}+${patient.gaDays || 0}` : t('card.none'), pma ? t('card.pma', { a: pma }) : '')}
+                        ${patient.maturityScore ? `<button type="button" class="summary-cell tap" onclick="Maturity.edit('${patient.id}')"><span class="info-label">${t('card.ga_exam')}</span><span class="summary-value">${patient.maturityScore.weeks}+${patient.maturityScore.days} ✎</span><span class="summary-extra">${Maturity.scales[patient.maturityScore.scale].name} · ${patient.maturityScore.total} · STG 2019</span></button>` : ''}
                         ${cell(t('card.weight_now'), grams(now.weight), points.length > 1 ? `${change > 0 ? '+' : ''}${change.toFixed(1)}%` : '')}
                         ${cell(t('card.birth_weight'), grams(patient.birthWeight))}
                         ${cell(t('card.admitted'), date(patient.admissionDate), t('card.day', { n: dpa }))}
@@ -70,6 +71,7 @@ const PatientCard = {
                         ${cell(t('card.from'), source)}
                         ${cell(t('card.apgar'), apgar.oneMin != null ? `${apgar.oneMin} / ${apgar.fiveMin ?? '-'} / ${apgar.tenMin ?? '-'}` : t('card.none'))}
                     </div>
+                    <button type="button" class="btn btn-secondary btn-sm" style="margin-top: 10px;" onclick="AddPatientForm.show('${patient.id}')">✎ ${t('card.edit')}</button>
                 </div>
 
                 ${Alerts.block(patient)}

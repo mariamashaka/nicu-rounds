@@ -15,6 +15,13 @@ const DailyRoundForm = {
         }
 
         document.body.appendChild(this.createModal(patient));
+        if (document.getElementById('menu_maturity')) {
+            Maturity.render(document.getElementById('maturityContainer'), patientId, () => {
+                this.maturitySaved = true;
+                this.open('menu');
+            });
+        }
+        this.maturitySaved = false;
         this.updateMenu();
     },
 
@@ -53,12 +60,14 @@ const DailyRoundForm = {
 
                 <form id="dailyRoundForm" novalidate onsubmit="DailyRoundForm.submit(event)">
                     <div class="round-page" data-page="menu">
-                        ${['vitals', 'weight', 'skin', 'state', 'plan'].map(menuButton).join('')}
+                        ${[...(Maturity.needed(patient) ? ['maturity'] : []), 'vitals', 'weight', 'skin', 'state', 'plan'].map(menuButton).join('')}
                         <div class="modal-footer" style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: flex-end;">
                             <button type="button" class="btn btn-secondary" onclick="DailyRoundForm.close()">${t('actions.cancel')}</button>
                             <button type="submit" class="btn btn-primary">${t('round.save')}</button>
                         </div>
                     </div>
+
+                    ${page('maturity', `<div id="maturityContainer"></div>`)}
 
                     ${page('vitals', `
                         ${vital('heartRate', 'bpm', 1)}
@@ -179,6 +188,11 @@ const DailyRoundForm = {
             return select.value ? select.options[select.selectedIndex].text : '';
         };
 
+        if (document.getElementById('menu_maturity')) {
+            const score = Storage.getPatient(this.currentPatientId).maturityScore;
+            set('maturity', score ? `✅ ${score.weeks}+${score.days} · ${Maturity.scales[score.scale].name}` : '', null);
+        }
+
         const levels = this.vitalIds.map(id => Alerts.vital(id, this.number(id)));
         set('vitals', this.vitalIds.map((id, i) => this.number(id) === null ? '' :
             `• ${t('round.short_' + id)} ${this.number(id)}${levels[i] ? ' ' + Alerts.icon[levels[i]] : ''}`)
@@ -270,6 +284,9 @@ const DailyRoundForm = {
 
     close() {
         document.getElementById('roundModal')?.remove();
+        // a saved score stays even if the round itself is cancelled
+        if (this.maturitySaved) PatientCard.show(this.currentPatientId);
+        this.maturitySaved = false;
     },
 
     // View existing round (placeholder)

@@ -18,7 +18,7 @@ const Language = {
     async loadTranslations() {
         try {
             for (const lang of this.order) {
-                const response = await fetch(`languages/${lang}.json?v=13`);
+                const response = await fetch(`languages/${lang}.json?v=14`);
                 this.translations[lang] = this.flatten(await response.json());
             }
         } catch (error) {

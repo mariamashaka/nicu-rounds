@@ -157,7 +157,9 @@
     "reason": "Reason:",
     "archived": "Patient archived",
     "not_found": "Patient not found",
-    "kg": "kg"
+    "kg": "kg",
+    "edit": "Edit information",
+    "ga_exam": "GA by exam"
   },
   "maturity": {
     "extremely_preterm": "Extremely preterm",
@@ -310,6 +312,7 @@
     "do_5": "IMMEDIATELY: bilirubin, intensive phototherapy, consider exchange transfusion",
     "do_2young": "Start phototherapy (under 3 days), bilirubin and blood tests",
     "do_2": "Watch, check for anaemia; phototherapy if anaemic",
-    "todo": "What to do"
+    "todo": "What to do",
+    "maturity": "Gestational age score"
   }
 }

@@ -1,11 +1,19 @@
 // Add Patient Form Module
 
 const AddPatientForm = {
-    show() {
+    editId: null,
+
+    show(patientId) {
+        this.editId = patientId || null;
         const modal = this.createModal();
         document.body.appendChild(modal);
         Language.applyTranslations();
         
+        if (this.editId) {
+            this.fill(modal, Storage.getPatient(this.editId));
+            return;
+        }
+
         // Focus first input
         setTimeout(() => {
             document.getElementById('patientName').focus();
@@ -133,6 +141,25 @@ const AddPatientForm = {
         return overlay;
     },
 
+    fill(modal, p) {
+        modal.querySelector('.modal-title').dataset.translate = 'card.edit';
+        Language.applyTranslations();
+        const apgar = p.apgarScores || {};
+        const values = {
+            patientName: p.name, patientSex: p.sex, birthWeight: p.birthWeight, admissionWeight: p.admissionWeight,
+            dateOfBirth: p.dateOfBirth, admissionDate: p.admissionDate,
+            admissionSource: p.admissionSource === 'Not specified' ? '' : p.admissionSource,
+            gaWeeks: p.gaWeeks, gaDays: p.gaDays, apgar1: apgar.oneMin, apgar5: apgar.fiveMin, apgar10: apgar.tenMin
+        };
+        Object.entries(values).forEach(([id, value]) => { document.getElementById(id).value = value ?? ''; });
+    },
+
+    // 0 is a real APGAR score, empty is not
+    whole(id) {
+        const n = parseInt(document.getElementById(id).value);
+        return Number.isNaN(n) ? null : n;
+    },
+
     submit(event) {
         event.preventDefault();
         
@@ -146,14 +173,28 @@ const AddPatientForm = {
             admissionSource: document.getElementById('admissionSource').value || 'Not specified',
             status: 'active',
             apgarScores: {
-                oneMin: parseInt(document.getElementById('apgar1').value) || null,
-                fiveMin: parseInt(document.getElementById('apgar5').value) || null,
-                tenMin: parseInt(document.getElementById('apgar10').value) || null
+                oneMin: this.whole('apgar1'),
+                fiveMin: this.whole('apgar5'),
+                tenMin: this.whole('apgar10')
             },
             gaWeeks: parseInt(document.getElementById('gaWeeks').value) || null,
             gaDays: parseInt(document.getElementById('gaDays').value) || 0,
             rounds: []
         };
+
+        const old = this.editId && Storage.getPatient(this.editId);
+        if (old) {
+            // keep rounds, status and scores; only the entered facts change
+            const gaChanged = patient.gaWeeks !== old.gaWeeks || patient.gaDays !== (old.gaDays || 0);
+            delete patient.status;
+            delete patient.rounds;
+            Object.assign(old, patient);
+            if (gaChanged) delete old.gaSource;
+            Storage.savePatient(old);
+            this.close();
+            PatientCard.show(old.id);
+            return;
+        }
 
         // Save to storage
         Storage.savePatient(patient);

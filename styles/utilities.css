@@ -552,3 +552,17 @@ legend {
 .converter { padding: 10px; margin-bottom: var(--spacing-sm); background: var(--color-accent-soft); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
 .converter p { flex-basis: 100%; margin: 0; }
 .converter label { flex: 1; min-width: 0; font-size: var(--font-size-sm); }
+
+/* Gestational age scores */
+.score-group { margin: 1.25rem 0 0; color: var(--color-primary); }
+.score-sign { margin-top: 1rem; }
+.score-title { font-weight: 800; }
+.score-how { font-size: var(--font-size-sm); margin: 2px 0 4px; opacity: .8; }
+.score-option { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 48px; margin-top: 6px; padding: 8px 10px; text-align: left; font: inherit; color: inherit; background: #fff; border: 2px solid #d9d0ee; border-radius: 12px; cursor: pointer; }
+.score-option.active { border-color: var(--color-primary); background: #ffefb0; font-weight: 700; }
+.score-points { flex: 0 0 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #e9e2f8; font-weight: 800; }
+.score-option.active .score-points { background: var(--color-primary); color: #fff; }
+.score-switch { margin-bottom: 4px; }
+.score-total { position: sticky; bottom: 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 1rem; padding: 10px; background: #fff7d6; border: 2px solid var(--color-primary); border-radius: 12px; }
+.score-weeks { font-size: 1.4rem; font-weight: 800; }
+.summary-cell.tap { cursor: pointer; padding: 4px 6px; text-align: left; font: inherit; color: inherit; background: none; border: 2px dashed var(--color-primary); border-radius: 10px; }
