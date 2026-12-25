@@ -181,8 +181,8 @@ const DailyRoundForm = {
 
         const levels = this.vitalIds.map(id => Alerts.vital(id, this.number(id)));
         set('vitals', this.vitalIds.map((id, i) => this.number(id) === null ? '' :
-            `${t('round.short_' + id)} ${this.number(id)}${levels[i] ? ' ' + Alerts.icon[levels[i]] : ''}`)
-            .filter(Boolean).join(' · '), worst(levels));
+            `• ${t('round.short_' + id)} ${this.number(id)}${levels[i] ? ' ' + Alerts.icon[levels[i]] : ''}`)
+            .filter(Boolean).join('\n'), worst(levels));
         set('weight', this.number('currentWeight') === null ? '' : `${this.number('currentWeight')} ${t('card.kg')}`);
 
         const jaundiced = this.value('skinColor') === 'jaundiced';
@@ -192,7 +192,7 @@ const DailyRoundForm = {
         document.getElementById('openJaundice').hidden = !jaundiced;
         if (jaundiced) set('jaundice', result);
 
-        set('state', [chosen('activity'), chosen('feeding'), this.value('clinicalNotes')].filter(Boolean).join(' · '),
+        set('state', [chosen('activity'), chosen('feeding'), this.value('clinicalNotes')].filter(Boolean).map(x => '• ' + x).join('\n'),
             { unresponsive: 'red', lethargic: 'orange' }[this.value('activity')]);
         set('plan', this.value('plan'));
     },
@@ -203,8 +203,11 @@ const DailyRoundForm = {
         if (!data) return '';
         const lines = [`${Language.t('alert.kramer')} ${data.kramerScore}` + (data.motherBloodGroup ? ` · ${Language.t('round.mother')} ${data.motherBloodGroup}` : '')];
         const preterm = data.isHighRisk && data.kramerScore < 3;
-        lines.push('→ ' + Language.t(preterm ? 'round.do_risk' : data.kramerScore === 2 && data.dol < 3 ? 'round.do_2young' : 'round.do_' + data.kramerScore));
-        if (data.investigations.length) lines.push(`${Language.t('round.tests')}: ${data.investigations.map(i => i.name).join(', ')}`);
+        const key = preterm ? 'round.do_risk' : data.kramerScore === 2 && data.dol < 3 ? 'round.do_2young' : 'round.do_' + data.kramerScore;
+        // one line per action and per test, so a tired eye can scan it
+        const bullet = text => '• ' + text.charAt(0).toUpperCase() + text.slice(1);
+        lines.push('', Language.t('round.todo') + ':', ...Language.t(key).split(/[,;]\s*/).map(bullet));
+        if (data.investigations.length) lines.push('', Language.t('round.tests') + ':', ...data.investigations.map(i => bullet(i.name)));
         return lines.join('\n');
     },
 

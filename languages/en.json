@@ -309,6 +309,7 @@
     "do_4": "URGENT bilirubin, intensive phototherapy",
     "do_5": "IMMEDIATELY: bilirubin, intensive phototherapy, consider exchange transfusion",
     "do_2young": "Start phototherapy (under 3 days), bilirubin and blood tests",
-    "do_2": "Watch, check for anaemia; phototherapy if anaemic"
+    "do_2": "Watch, check for anaemia; phototherapy if anaemic",
+    "todo": "What to do"
   }
 }
