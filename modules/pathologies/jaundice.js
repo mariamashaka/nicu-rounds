@@ -66,7 +66,7 @@ const JaundiceModule = {
                 <div style="margin-top: 0.5rem;">
                     <strong>Why high risk:</strong>
                     <ul style="margin: 0.25rem 0 0 1.5rem; padding: 0;">
-                        ${riskData.reasons.map(r => `<li>${r}</li>`).join('')}
+                        ${riskData.reasons.map(r => `<li>${r} ${Theory.button(r.startsWith('Preterm') ? 'preterm' : 'first24h')}</li>`).join('')}
                     </ul>
                 </div>
 
@@ -79,17 +79,17 @@ const JaundiceModule = {
                             <li>FBC (Full Blood Count)</li>
                             <li>Blood group and cross match</li>
                             <li>Mother's blood group (Rh/ABO incompatibility)</li>
-                            <li>Total AND Direct bilirubin</li>
+                            <li>Total AND Direct bilirubin ${Theory.button('bilirubin')}</li>
                         </ul>
                     </div>
 
                     <div style="margin-top: 0.5rem;">
                         <strong>2. Additional Assessment:</strong>
                         <ul style="margin: 0.25rem 0 0 1.5rem;">
-                            <li>Check for rash (TORCHES?)</li>
+                            <li>Check for rash (TORCHES?) ${Theory.button('torches')} ${Theory.button('syphilis')} syphilis</li>
                             <li>Check for microcephaly (TORCHES?)</li>
                             <li>Signs of sepsis? (Add CRP, cultures)</li>
-                            <li>Jaundice >14 days? (Add thyroid panel)</li>
+                            <li>Jaundice >14 days? (Add thyroid panel) ${Theory.button('thyroid')}</li>
                         </ul>
                     </div>
 
@@ -169,11 +169,11 @@ const JaundiceModule = {
                     <div style="margin-top: 0.5rem;">
                         <label style="display: block; margin-bottom: 0.25rem;">
                             <input type="checkbox" id="inv_totalBili" checked> 
-                            <strong>Total bilirubin</strong> - <em>Why: Quantify severity</em>
+                            <strong>Total bilirubin</strong> - <em>Why: Quantify severity</em> ${Theory.button('bilirubin')}
                         </label>
                         <label style="display: block; margin-bottom: 0.25rem;">
                             <input type="checkbox" id="inv_directBili" checked> 
-                            <strong>Direct bilirubin</strong> - <em>Why: Rule out conjugated hyperbilirubinemia</em>
+                            <strong>Direct bilirubin</strong> - <em>Why: Rule out conjugated hyperbilirubinemia</em> ${Theory.button('bilirubin')} ${Theory.button('surgical')} surgery?
                         </label>
                         <label style="display: block; margin-bottom: 0.25rem;">
                             <input type="checkbox" id="inv_fbc" checked> 
@@ -199,7 +199,7 @@ const JaundiceModule = {
                     <div style="margin-top: 0.5rem;">
                         <label style="display: block; margin-bottom: 0.25rem;">
                             <input type="checkbox" id="check_rash" onchange="JaundiceModule.toggleAdditionalInv('rash')"> 
-                            Check for rash → <em>If YES, add TORCHES screening</em>
+                            Check for rash → <em>If YES, add TORCHES screening</em> ${Theory.button('torches')} ${Theory.button('syphilis')} syphilis
                         </label>
                         <label style="display: block; margin-bottom: 0.25rem;">
                             <input type="checkbox" id="check_microcephaly" onchange="JaundiceModule.toggleAdditionalInv('microcephaly')"> 
@@ -211,7 +211,7 @@ const JaundiceModule = {
                         </label>
                         <label style="display: block; margin-bottom: 0.25rem;">
                             <input type="checkbox" id="check_prolonged" onchange="JaundiceModule.toggleAdditionalInv('prolonged')"> 
-                            Jaundice >14 days → <em>If YES, add Thyroid function (TSH, T4)</em>
+                            Jaundice >14 days → <em>If YES, add Thyroid function (TSH, T4)</em> ${Theory.button('thyroid')} ${Theory.button('surgical')} surgery?
                         </label>
                     </div>
                 </div>
@@ -307,7 +307,7 @@ const JaundiceModule = {
         return `
             <div style="padding: 0.75rem; background-color: white; border-left: 3px solid ${grade >= 3 ? 'var(--color-danger)' : 'var(--color-warning)'}; border-radius: var(--radius-sm);">
                 <strong>${rec.title}</strong>
-                <p style="margin: 0.5rem 0; font-size: 0.9rem;">${rec.bili}</p>
+                <p style="margin: 0.5rem 0; font-size: 0.9rem;">${rec.bili} ${Theory.button('bilirubin')}</p>
                 <div style="margin: 0.5rem 0;">
                     ${rec.action}
                 </div>
@@ -408,7 +408,7 @@ const JaundiceModule = {
                 <div style="margin-bottom: 0.5rem; padding: 0.5rem; background-color: var(--color-primary-light); border-radius: var(--radius-sm);">
                     <label style="display: block;">
                         <input type="checkbox" id="inv_torches" checked> 
-                        <strong>TORCHES screening</strong> - <em>Why: ${checks.rash ? 'Rash present' : ''} ${checks.rash && checks.microcephaly ? '+' : ''} ${checks.microcephaly ? 'Microcephaly present' : ''} → suspect congenital infection</em>
+                        <strong>TORCHES screening</strong> ${Theory.button('torches')} - <em>Why: ${checks.rash ? 'Rash present' : ''} ${checks.rash && checks.microcephaly ? '+' : ''} ${checks.microcephaly ? 'Microcephaly present' : ''} → suspect congenital infection</em>
                     </label>
                 </div>
             `;
@@ -434,7 +434,7 @@ const JaundiceModule = {
                 <div style="margin-bottom: 0.5rem; padding: 0.5rem; background-color: var(--color-primary-light); border-radius: var(--radius-sm);">
                     <label style="display: block; margin-bottom: 0.25rem;">
                         <input type="checkbox" id="inv_tsh" checked> 
-                        <strong>TSH (Thyroid Stimulating Hormone)</strong> - <em>Why: Prolonged jaundice >14 days</em>
+                        <strong>TSH (Thyroid Stimulating Hormone)</strong> ${Theory.button('thyroid')} - <em>Why: Prolonged jaundice >14 days</em>
                     </label>
                     <label style="display: block;">
                         <input type="checkbox" id="inv_t4" checked> 
