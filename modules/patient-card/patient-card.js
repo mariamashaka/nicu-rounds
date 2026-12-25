@@ -72,15 +72,7 @@ const PatientCard = {
                     </div>
                 </div>
 
-                ${weightAnalysis.reminder ? `
-                    <div class="alert alert-warning" style="margin-top: 1rem;">
-                        🔔 ${t('card.reminder', { n: weightAnalysis.daysSinceLastWeight })}
-                    </div>
-                ` : ''}
-
-                ${WeightChart.card(patient)}
-
-                ${GrowthChart.card(patient)}
+                ${Alerts.block(patient)}
 
                 <!-- Current Status Card -->
                 ${weightAnalysis.hasCurrentWeight ? `
@@ -144,6 +136,10 @@ const PatientCard = {
                     ${this.renderRoundsHistory(patient)}
                 </div>
 
+                ${WeightChart.card(patient)}
+
+                ${GrowthChart.card(patient)}
+
                 <!-- Actions -->
                 <div class="card" style="margin-top: 1rem;">
                     <h3>${t('card.actions')}</h3>
@@ -184,10 +180,10 @@ const PatientCard = {
                                 ${round.vitals ? `
                                     <div style="margin-top: 0.5rem; font-size: 0.9rem;">
                                         <strong>${Language.t('card.vitals')}:</strong> 
-                                        HR ${round.vitals.heartRate}, 
-                                        RR ${round.vitals.respRate}, 
-                                        T ${round.vitals.temperature}°C, 
-                                        SpO2 ${round.vitals.spo2}%
+                                        ${Language.t('round.short_heartRate')} ${round.vitals.heartRate ?? '-'}, 
+                                        ${Language.t('round.short_respRate')} ${round.vitals.respRate ?? '-'}, 
+                                        ${Language.t('round.short_temperature')} ${round.vitals.temperature ?? '-'}°C, 
+                                        SpO2 ${round.vitals.spo2 ?? '-'}%
                                     </div>
                                 ` : ''}
                             </div>

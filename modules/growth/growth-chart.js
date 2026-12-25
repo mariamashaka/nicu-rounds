@@ -17,14 +17,14 @@ const GrowthChart = {
         const b = describe(birth), l = describe(last);
         const change = Number(l.z.toFixed(1)) - Number(b.z.toFixed(1));
 
-        return `<div class="card" style="margin-top: 1rem;">
-            <h2>${Language.t('gc.title')}</h2>
+        return `<details class="card fold" style="margin-top: 1rem;">
+            <summary><h2>${Language.t('gc.title')}</h2></summary>
             <div class="birth-row" style="margin-top: 1rem;"><span class="info-label">${Language.t('wc.' + birth.label)}</span><span class="info-value">${b.text}</span></div>
             ${last !== birth ? `<div class="birth-row"><span class="info-label">${Language.t('wc.row', { n: last.day })}</span><span class="info-value">${l.text}</span></div>
             <div class="birth-row"><span class="info-label">${Language.t('gc.change')}</span><span class="info-value">${change > 0 ? '+' : ''}${change.toFixed(1)}</span></div>` : ''}
             ${this.svg(patient.sex, ga, shown)}
             <p class="popup-source">${Language.t('gc.source')}</p>
-        </div>`;
+        </details>`;
     },
 
     svg(sex, ga, pts) {

@@ -515,3 +515,32 @@ legend {
 .summary-cell .info-label { flex-basis: 100%; font-size: var(--font-size-xs); }
 .summary-value { font-weight: var(--font-weight-heavy); overflow-wrap: anywhere; }
 .summary-extra { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+
+/* Alerts: compact lines */
+.alerts { margin-top: var(--spacing-md); display: flex; flex-direction: column; gap: 6px; }
+.alert-line { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; border: 2px solid var(--color-primary-dark); border-radius: 12px; font-weight: var(--font-weight-heavy); background: #fff; }
+.alert-when { font-weight: 400; font-size: var(--font-size-sm); white-space: nowrap; }
+.level-red { background: #FDECEA; border-color: var(--color-danger); color: #8E2A20; }
+.level-orange { background: #FFE9CC; border-color: #C96A00; }
+.level-yellow { background: var(--color-accent-soft); }
+.level-none { font-weight: 400; background: var(--color-primary-light); }
+
+/* Daily round: menu of sections */
+.menu-item { display: block; width: 100%; text-align: left; font: inherit; color: var(--color-text-primary); background: #fff; border: 3px solid var(--color-primary-dark); border-radius: 14px; box-shadow: 4px 4px 0 var(--color-primary-dark); padding: 12px 14px; margin-bottom: 14px; cursor: pointer; }
+.menu-item[hidden] { display: none; }
+.menu-item.filled { background: var(--color-primary-light); }
+.menu-item.level-red { background: #FDECEA; border-color: var(--color-danger); }
+.menu-item.level-orange { background: #FFE9CC; border-color: #C96A00; }
+.menu-item.level-yellow { background: var(--color-accent-soft); }
+.menu-title { display: flex; justify-content: space-between; font-weight: var(--font-weight-heavy); font-size: 1.05rem; }
+.menu-summary { display: block; margin-top: 4px; font-size: var(--font-size-sm); white-space: pre-line; overflow-wrap: anywhere; }
+.round-page-title { margin: var(--spacing-md) 0; }
+.vital-note { margin-top: 4px; font-weight: var(--font-weight-heavy); font-size: var(--font-size-sm); }
+.vital-note:not(:empty) { padding: 6px 10px; border: 2px solid; border-radius: 10px; }
+
+/* Folded cards */
+.fold summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary h2 { margin: 0; font-size: 1.1rem; }
+.fold summary::after { content: '▾'; font-size: 1.4rem; }
+.fold[open] summary::after { content: '▴'; }

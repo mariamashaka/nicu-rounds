@@ -1,198 +1,235 @@
-// Daily Round Form Module
+// Daily Round Form: a menu of sections, each opening on its own page.
+// All inputs stay in one form, so nothing is lost when moving between pages.
 
 const DailyRoundForm = {
     currentPatientId: null,
+    vitalIds: ['heartRate', 'respRate', 'temperature', 'spo2'],
 
     show(patientId) {
         this.currentPatientId = patientId;
         const patient = Storage.getPatient(patientId);
-        
+
         if (!patient) {
-            alert('Patient not found');
+            alert(Language.t('card.not_found'));
             return;
         }
 
-        const modal = this.createModal(patient);
-        document.body.appendChild(modal);
-        Language.applyTranslations();
+        document.body.appendChild(this.createModal(patient));
+        this.updateMenu();
     },
 
     createModal(patient) {
-        const dol = Calculations.calculateDOL(patient.dateOfBirth);
+        const t = key => Language.t(key);
         const overlay = document.createElement('div');
         overlay.className = 'modal-overlay';
+        overlay.id = 'roundModal';
+
+        const options = (values, prefix) => values.map(v => `<option value="${v}">${t(prefix + v)}</option>`).join('');
+        const vital = (id, unit, step) => `
+            <div class="form-group">
+                <label class="form-label" for="${id}">${t('round.' + id)} <span class="text-small text-muted">${unit}</span></label>
+                <input type="number" id="${id}" class="form-input" min="0" step="${step}" inputmode="decimal" oninput="DailyRoundForm.checkVital('${id}')">
+                <div class="vital-note" id="${id}Note"></div>
+            </div>`;
+        const menuButton = page => `
+            <button type="button" class="menu-item" id="menu_${page}" onclick="DailyRoundForm.open('${page}')">
+                <span class="menu-title">${t('round.' + page)} <span aria-hidden="true">›</span></span>
+                <span class="menu-summary" id="summary_${page}"></span>
+            </button>`;
+        const page = (name, body, back = 'menu') => `
+            <div class="round-page" data-page="${name}" hidden>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="DailyRoundForm.open('${back}')">← ${t('round.back')}</button>
+                <h3 class="round-page-title">${t('round.' + name)}</h3>
+                ${body}
+                <button type="button" class="btn btn-primary popup-ok" onclick="DailyRoundForm.open('${back}')">${t('round.done')}</button>
+            </div>`;
+
         overlay.innerHTML = `
             <div class="modal-content" style="max-width: 800px;">
                 <div class="modal-header">
-                    <h2 class="modal-title">Daily Round - ${patient.name}</h2>
-                    <button class="modal-close" onclick="DailyRoundForm.close()">&times;</button>
+                    <h2 class="modal-title">${t('round.title')} · ${patient.name}</h2>
+                    <button type="button" class="modal-close" onclick="DailyRoundForm.close()">&times;</button>
                 </div>
-                
-                <form id="dailyRoundForm" onsubmit="DailyRoundForm.submit(event)">
-                    
-                    <!-- Vital Signs -->
-                    <fieldset style="border: 1px solid var(--color-border); padding: 1rem; margin-bottom: 1rem; border-radius: var(--radius-md);">
-                        <legend style="font-weight: bold;">Vital Signs</legend>
-                        
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label class="form-label" for="heartRate">
-                                    Heart Rate (PR) * <span class="text-small text-muted">bpm</span>
-                                </label>
-                                <input type="number" id="heartRate" class="form-input" required min="60" max="200">
-                            </div>
 
-                            <div class="form-group">
-                                <label class="form-label" for="respRate">
-                                    Respiratory Rate (RR) * <span class="text-small text-muted">breaths/min</span>
-                                </label>
-                                <input type="number" id="respRate" class="form-input" required min="20" max="80">
-                            </div>
+                <form id="dailyRoundForm" novalidate onsubmit="DailyRoundForm.submit(event)">
+                    <div class="round-page" data-page="menu">
+                        ${['vitals', 'weight', 'skin', 'state', 'plan'].map(menuButton).join('')}
+                        <div class="modal-footer" style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                            <button type="button" class="btn btn-secondary" onclick="DailyRoundForm.close()">${t('actions.cancel')}</button>
+                            <button type="submit" class="btn btn-primary">${t('round.save')}</button>
                         </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label class="form-label" for="temperature">
-                                    Temperature (T) * <span class="text-small text-muted">°C</span>
-                                </label>
-                                <input type="number" id="temperature" class="form-input" required step="0.1" min="30" max="42">
-                            </div>
-
-                            <div class="form-group">
-                                <label class="form-label" for="spo2">
-                                    SpO2 * <span class="text-small text-muted">%</span>
-                                </label>
-                                <input type="number" id="spo2" class="form-input" required min="50" max="100">
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="oxygenSupport">Oxygen Support</label>
-                            <select id="oxygenSupport" class="form-input">
-                                <option value="RA">Room Air (RA)</option>
-                                <option value="O2">Oxygen (O2)</option>
-                                <option value="CPAP">CPAP</option>
-                                <option value="Ventilator">Ventilator</option>
-                            </select>
-                        </div>
-                    </fieldset>
-
-                    <!-- Weight -->
-                    <fieldset style="border: 1px solid var(--color-border); padding: 1rem; margin-bottom: 1rem; border-radius: var(--radius-md);">
-                        <legend style="font-weight: bold;">Weight</legend>
-                        
-                        <div class="form-group">
-                            <label class="form-label" for="currentWeight">
-                                Current Weight <span class="text-small text-muted">(kg) - optional</span>
-                            </label>
-                            <input type="number" id="currentWeight" class="form-input" step="0.001" min="0.3" max="8"
-                                   placeholder="Leave empty if not measured today">
-                        </div>
-                    </fieldset>
-
-                    <!-- Clinical Status -->
-                    <fieldset style="border: 1px solid var(--color-border); padding: 1rem; margin-bottom: 1rem; border-radius: var(--radius-md);">
-                        <legend style="font-weight: bold;">Clinical Examination</legend>
-                        
-                        <!-- Skin -->
-                        <div class="form-group">
-                            <label class="form-label" for="skinColor">Skin Color</label>
-                            <select id="skinColor" class="form-input" onchange="DailyRoundForm.handleSkinChange()">
-                                <option value="normal">Normal</option>
-                                <option value="pale">Pale</option>
-                                <option value="cyanosed">Cyanosed</option>
-                                <option value="jaundiced">Jaundiced</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-
-                        <!-- Other skin description (if "other" selected) -->
-                        <div id="otherSkinDescription" style="display: none;" class="form-group">
-                            <label class="form-label" for="skinDescription">Describe skin appearance</label>
-                            <textarea id="skinDescription" class="form-input" rows="2" 
-                                      placeholder="Describe what you observe..."></textarea>
-                        </div>
-
-                        <!-- Jaundice Module Container (loaded dynamically) -->
-                        <div id="jaundiceModuleContainer"></div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label class="form-label" for="activity">Activity Level</label>
-                                <select id="activity" class="form-input">
-                                    <option value="active">Active</option>
-                                    <option value="lethargic">Lethargic</option>
-                                    <option value="unresponsive">Unresponsive</option>
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label class="form-label" for="feeding">Feeding</label>
-                                <select id="feeding" class="form-input">
-                                    <option value="breastfeeding">Breastfeeding</option>
-                                    <option value="ebm">EBM (Expressed Breast Milk)</option>
-                                    <option value="formula">Formula</option>
-                                    <option value="ngt">NGT (Nasogastric Tube)</option>
-                                    <option value="iv">IV fluids only</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="clinicalNotes">Clinical Notes</label>
-                            <textarea id="clinicalNotes" class="form-input" rows="3" 
-                                      placeholder="Any additional observations..."></textarea>
-                        </div>
-                    </fieldset>
-
-                    <!-- Plan -->
-                    <fieldset style="border: 1px solid var(--color-border); padding: 1rem; margin-bottom: 1rem; border-radius: var(--radius-md);">
-                        <legend style="font-weight: bold;">Plan</legend>
-                        
-                        <div class="form-group">
-                            <label class="form-label" for="plan">Plan for Today</label>
-                            <textarea id="plan" class="form-input" rows="4" 
-                                      placeholder="Investigations, medications, monitoring, etc."></textarea>
-                        </div>
-                    </fieldset>
-
-                    <div class="modal-footer" style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: flex-end;">
-                        <button type="button" class="btn btn-secondary" onclick="DailyRoundForm.close()">
-                            Cancel
-                        </button>
-                        <button type="submit" class="btn btn-primary">
-                            Save Round
-                        </button>
                     </div>
+
+                    ${page('vitals', `
+                        ${vital('heartRate', 'bpm', 1)}
+                        ${vital('respRate', '/min', 1)}
+                        ${vital('temperature', '°C', 0.1)}
+                        ${vital('spo2', '%', 1)}
+                        <div class="form-group">
+                            <label class="form-label" for="oxygenSupport">${t('round.oxygen')}</label>
+                            <select id="oxygenSupport" class="form-input">
+                                <option value="RA">${t('round.room_air')}</option>
+                                <option value="O2">O2</option>
+                                <option value="CPAP">CPAP</option>
+                                <option value="Ventilator">${t('round.ventilator')}</option>
+                            </select>
+                        </div>`)}
+
+                    ${page('weight', `
+                        <div class="form-group">
+                            <label class="form-label" for="currentWeight">${t('round.current_weight')}</label>
+                            <input type="number" id="currentWeight" class="form-input" step="0.001" min="0" inputmode="decimal">
+                        </div>`)}
+
+                    ${page('skin', `
+                        <div class="form-group">
+                            <label class="form-label" for="skinColor">${t('round.skin_colour')}</label>
+                            <select id="skinColor" class="form-input" onchange="DailyRoundForm.handleSkinChange()">
+                                ${options(['normal', 'pale', 'cyanosed', 'jaundiced', 'other'], 'round.skin_')}
+                            </select>
+                        </div>
+                        <div id="otherSkinDescription" style="display: none;" class="form-group">
+                            <label class="form-label" for="skinDescription">${t('round.describe')}</label>
+                            <textarea id="skinDescription" class="form-input" rows="2"></textarea>
+                        </div>
+                        <button type="button" class="menu-item" id="openJaundice" hidden onclick="DailyRoundForm.open('jaundice')">
+                            <span class="menu-title">${t('round.jaundice')} <span aria-hidden="true">›</span></span>
+                            <span class="menu-summary" id="summary_jaundice"></span>
+                        </button>`)}
+
+                    ${page('jaundice', `<div id="jaundiceModuleContainer"></div>`, 'menu')}
+
+                    ${page('state', `
+                        <div class="form-group">
+                            <label class="form-label" for="activity">${t('round.activity')}</label>
+                            <select id="activity" class="form-input">
+                                <option value="">${t('form.select')}</option>
+                                ${options(['active', 'lethargic', 'unresponsive'], 'round.act_')}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="feeding">${t('round.feeding')}</label>
+                            <select id="feeding" class="form-input">
+                                <option value="">${t('form.select')}</option>
+                                ${options(['breastfeeding', 'ebm', 'formula', 'ngt', 'iv'], 'round.feed_')}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="clinicalNotes">${t('round.notes')}</label>
+                            <textarea id="clinicalNotes" class="form-input" rows="3"></textarea>
+                        </div>`)}
+
+                    ${page('plan', `
+                        <div class="form-group">
+                            <label class="form-label" for="plan">${t('round.plan_today')}</label>
+                            <textarea id="plan" class="form-input" rows="6"></textarea>
+                        </div>`)}
                 </form>
             </div>
         `;
-        
+
+        // Enter in a number field must not save a half-filled round
+        overlay.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+                e.preventDefault();
+                e.target.blur();
+            }
+        });
         return overlay;
+    },
+
+    open(name) {
+        const modal = document.getElementById('roundModal');
+        modal.querySelectorAll('.round-page').forEach(p => { p.hidden = p.dataset.page !== name; });
+        if (name === 'menu' || name === 'skin') this.updateMenu();
+        modal.scrollTop = 0;
+        modal.querySelector('.modal-content').scrollTop = 0;
+    },
+
+    value(id) {
+        return document.getElementById(id).value;
+    },
+
+    number(id) {
+        const n = parseFloat(this.value(id));
+        return Number.isNaN(n) ? null : n;
+    },
+
+    // Abnormal values are accepted and flagged, never refused
+    checkVital(id) {
+        const level = Alerts.vital(id, this.number(id));
+        const note = document.getElementById(id + 'Note');
+        note.className = 'vital-note' + (level ? ' level-' + level : '');
+        note.textContent = level ? `${Alerts.icon[level]} ${Language.t('round.abnormal_' + level)}` : '';
+    },
+
+    updateMenu() {
+        const t = key => Language.t(key);
+        const set = (name, text, level) => {
+            const summary = document.getElementById('summary_' + name);
+            summary.textContent = text || t('round.not_filled');
+            const button = summary.closest('.menu-item');
+            button.classList.remove('level-red', 'level-orange', 'level-yellow', 'filled');
+            if (text) button.classList.add('filled');
+            if (level) button.classList.add('level-' + level);
+        };
+        const worst = levels => levels.filter(Boolean).sort((a, b) => Alerts.rank[b] - Alerts.rank[a])[0];
+        const chosen = id => {
+            const select = document.getElementById(id);
+            return select.value ? select.options[select.selectedIndex].text : '';
+        };
+
+        const levels = this.vitalIds.map(id => Alerts.vital(id, this.number(id)));
+        set('vitals', this.vitalIds.map((id, i) => this.number(id) === null ? '' :
+            `${t('round.short_' + id)} ${this.number(id)}${levels[i] ? ' ' + Alerts.icon[levels[i]] : ''}`)
+            .filter(Boolean).join(' · '), worst(levels));
+        set('weight', this.number('currentWeight') === null ? '' : `${this.number('currentWeight')} ${t('card.kg')}`);
+
+        const jaundiced = this.value('skinColor') === 'jaundiced';
+        const result = jaundiced ? this.jaundiceSummary() : '';
+        set('skin', [this.value('skinColor') === 'normal' ? t('round.skin_normal') : chosen('skinColor'), result].filter(Boolean).join('\n'),
+            jaundiced ? (window.JaundiceModule.getData()?.kramerScore >= 4 ? 'red' : 'orange') : this.value('skinColor') === 'cyanosed' ? 'red' : null);
+        document.getElementById('openJaundice').hidden = !jaundiced;
+        if (jaundiced) set('jaundice', result);
+
+        set('state', [chosen('activity'), chosen('feeding'), this.value('clinicalNotes')].filter(Boolean).join(' · '),
+            { unresponsive: 'red', lethargic: 'orange' }[this.value('activity')]);
+        set('plan', this.value('plan'));
+    },
+
+    // The result of the jaundice page, without all the explanations
+    jaundiceSummary() {
+        const data = window.JaundiceModule && JaundiceModule.getData();
+        if (!data) return '';
+        const lines = [`${Language.t('alert.kramer')} ${data.kramerScore}` + (data.motherBloodGroup ? ` · ${Language.t('round.mother')} ${data.motherBloodGroup}` : '')];
+        const preterm = data.isHighRisk && data.kramerScore < 3;
+        lines.push('→ ' + Language.t(preterm ? 'round.do_risk' : data.kramerScore === 2 && data.dol < 3 ? 'round.do_2young' : 'round.do_' + data.kramerScore));
+        if (data.investigations.length) lines.push(`${Language.t('round.tests')}: ${data.investigations.map(i => i.name).join(', ')}`);
+        return lines.join('\n');
     },
 
     submit(event) {
         event.preventDefault();
-        
+
         const roundData = {
             type: 'daily',
             vitals: {
-                heartRate: parseInt(document.getElementById('heartRate').value),
-                respRate: parseInt(document.getElementById('respRate').value),
-                temperature: parseFloat(document.getElementById('temperature').value),
-                spo2: parseInt(document.getElementById('spo2').value),
-                oxygenSupport: document.getElementById('oxygenSupport').value
+                heartRate: this.number('heartRate'),
+                respRate: this.number('respRate'),
+                temperature: this.number('temperature'),
+                spo2: this.number('spo2'),
+                oxygenSupport: this.value('oxygenSupport')
             },
-            weight: document.getElementById('currentWeight').value ? 
-                    parseFloat(document.getElementById('currentWeight').value) : null,
+            weight: this.number('currentWeight') || null,
             clinical: {
-                skinColor: document.getElementById('skinColor').value,
+                skinColor: this.value('skinColor'),
+                skinDescription: this.value('skinDescription'),
                 jaundice: this.getJaundiceData(),
-                activity: document.getElementById('activity').value,
-                feeding: document.getElementById('feeding').value,
-                notes: document.getElementById('clinicalNotes').value
+                activity: this.value('activity'),
+                feeding: this.value('feeding'),
+                notes: this.value('clinicalNotes')
             },
-            plan: document.getElementById('plan').value,
+            plan: this.value('plan'),
             timestamp: new Date().toISOString()
         };
 
@@ -203,69 +240,37 @@ const DailyRoundForm = {
             Storage.savePatient(patient);
         }
 
-        // Save round
         Storage.addRound(this.currentPatientId, roundData);
-        
-        // Close modal
         this.close();
-        
-        // Refresh patient card
         PatientCard.show(this.currentPatientId);
-        
-        alert('Daily round saved successfully!');
+        window.scrollTo(0, 0);
     },
 
     getJaundiceData() {
-        const skinColor = document.getElementById('skinColor').value;
-        
-        if (skinColor !== 'jaundiced') {
-            return null;
-        }
-
-        // Get data from jaundice module if it exists
-        if (window.JaundiceModule && window.JaundiceModule.getData) {
-            return window.JaundiceModule.getData();
-        }
-
-        return null;
+        if (this.value('skinColor') !== 'jaundiced') return null;
+        return window.JaundiceModule ? JaundiceModule.getData() : null;
     },
 
     handleSkinChange() {
-        const skinColor = document.getElementById('skinColor').value;
-        const otherDescription = document.getElementById('otherSkinDescription');
-        const jaundiceContainer = document.getElementById('jaundiceModuleContainer');
-        
-        // Show/hide "other" description field
-        if (skinColor === 'other') {
-            otherDescription.style.display = 'block';
-        } else {
-            otherDescription.style.display = 'none';
-        }
+        const skinColor = this.value('skinColor');
+        const container = document.getElementById('jaundiceModuleContainer');
+        document.getElementById('otherSkinDescription').style.display = skinColor === 'other' ? 'block' : 'none';
+        document.getElementById('openJaundice').hidden = skinColor !== 'jaundiced';
 
-        // Load jaundice module if selected
         if (skinColor === 'jaundiced') {
-            if (window.JaundiceModule) {
-                JaundiceModule.render(jaundiceContainer, this.currentPatientId);
-            } else {
-                jaundiceContainer.innerHTML = '<p class="text-warning">Jaundice module not loaded</p>';
-            }
+            if (!container.innerHTML.trim()) JaundiceModule.render(container, this.currentPatientId);
+            this.open('jaundice');
         } else {
-            jaundiceContainer.innerHTML = '';
+            container.innerHTML = '';
         }
     },
 
     close() {
-        const modal = document.querySelector('.modal-overlay');
-        if (modal) {
-            modal.remove();
-        }
+        document.getElementById('roundModal')?.remove();
     },
 
     // View existing round (placeholder)
     view(patientId, roundIndex) {
-        const patient = Storage.getPatient(patientId);
-        const round = patient.rounds[roundIndex];
-        
         alert('Round details view - coming soon!\n\nFor now, you can see summary in the patient card.');
     }
 };

@@ -66,12 +66,12 @@ const WeightChart = {
         const s = this.status(patient);
         const rows = this.points(patient).map(p =>
             `<div class="birth-row"><span class="info-label">${Language.t('wc.row', { n: p.day })} · ${Language.t('wc.' + p.label)}</span><span class="info-value">${p.weight} ${Language.t('card.kg')}</span></div>`).join('');
-        return `<div class="card" style="margin-top: 1rem;">
-            <h2>${Language.t('wc.title')}</h2>
+        return `<details class="card fold" style="margin-top: 1rem;">
+            <summary><h2>${Language.t('wc.title')}</h2></summary>
             <div class="alert alert-${s.level}" style="margin-top: 1rem;">${s.text}</div>
             ${this.svg(patient)}
             ${rows}
-        </div>`;
+        </details>`;
     }
 };
 

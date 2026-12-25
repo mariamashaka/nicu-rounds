@@ -48,8 +48,8 @@ const JaundiceModule = {
             isRisk = true;
         }
 
-        // Check 2: Jaundice before 24 hours
-        if (dol < 1) {
+        // Check 2: Jaundice before 24 hours (born today; time of birth is not recorded yet)
+        if (WeightChart.dayOfLife(this.currentPatient.dateOfBirth, new Date().toLocaleDateString('en-CA')) < 1) {
             reasons.push('Jaundice onset before 24 hours of life');
             isRisk = true;
         }
@@ -477,7 +477,8 @@ const JaundiceModule = {
     getInvestigationsData() {
         const kramerGrade = document.getElementById('kramerScore')?.value;
         
-        if (!kramerGrade || parseInt(kramerGrade) < 3) {
+        const section = document.getElementById('investigationsSection');
+        if (!kramerGrade || !section || section.style.display === 'none') {
             return [];
         }
 
@@ -547,6 +548,7 @@ const JaundiceModule = {
         
         return {
             kramerScore: parseInt(kramerScore),
+            dol,
             motherBloodGroup: this.selectedMotherBlood,
             isHighRisk: riskAssessment.isRisk,
             riskReasons: riskAssessment.reasons,

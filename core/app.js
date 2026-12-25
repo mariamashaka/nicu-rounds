@@ -116,7 +116,7 @@ const App = {
             html += `
                 <div class="patient-card card" onclick="App.openPatient('${patient.id}')">
                     <div class="patient-header">
-                        <h3>${patient.name}</h3>
+                        <h3>${Alerts.list(patient).some(a => a.level === 'red') ? '🔴 ' : ''}${patient.name}</h3>
                         <span class="sex-badge ${patient.sex}">${patient.sex}</span>
                     </div>
                     <div class="patient-info">
