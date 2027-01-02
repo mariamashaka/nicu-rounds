@@ -3,7 +3,7 @@
  "short_name": "NICU Round",
  "start_url": "./index.html",
  "scope": "./",
- "display": "browser",
+ "display": "standalone",
  "background_color": "#4a2b7a",
  "theme_color": "#4a2b7a",
  "icons": [
